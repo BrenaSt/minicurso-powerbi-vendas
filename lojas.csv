@@ -1,0 +1,11 @@
+id_loja;nome_loja;cidade;uf;tipo_loja
+1;Loja 01;Rio de Janeiro;RJ;Express
+2;Loja 02;Anápolis;GO;Supermercado
+3;Loja 03;Goiânia;GO;Supermercado
+4;Loja 04;Anápolis;GO;Express
+5;Loja 05;Belo Horizonte;MG;Atacarejo
+6;Loja 06;Rio de Janeiro;RJ;Atacarejo
+7;Loja 07;São Paulo;SP;Express
+8;Loja 08;Uberaba;MG;Express
+9;Loja 09;Campinas;SP;Atacarejo
+10;Loja 10;São Paulo;SP;Supermercado

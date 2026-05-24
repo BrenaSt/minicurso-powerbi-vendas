@@ -1,0 +1,154 @@
+# Prova Prática — Estágio em Dados
+
+## 1. Contexto
+
+Você foi contratado para apoiar o time de dados de uma empresa varejista. A empresa possui arquivos CSV com informações de clientes, produtos, lojas, vendas, itens de venda e pagamentos.
+
+Seu desafio é construir um pequeno fluxo de dados utilizando **Python** e **PostgreSQL**, seguindo uma estrutura simples de Data Warehouse.
+
+---
+
+## 2. Objetivo do exercício
+
+Criar um pipeline básico que:
+
+1. Leia os arquivos CSV com Python.
+2. Insira os dados brutos em tabelas Bronze no PostgreSQL.
+3. Faça tratamentos básicos na camada Silver. 
+4. Crie dimensões e fato no modelo DW na camada Gold.
+5. Gere um relatório no Power BI com indicadores de vendas.
+
+---
+
+## 3. Arquivos disponíveis
+
+Você receberá os seguintes arquivos:
+
+- `clientes.csv`
+- `produtos.csv`
+- `lojas.csv`
+- `vendas.csv`
+- `itens_venda.csv`
+- `pagamentos.csv`
+
+---
+
+## 4. Estrutura esperada no banco PostgreSQL
+
+Crie três schemas:
+
+```sql
+CREATE SCHEMA IF NOT EXISTS bronze;
+CREATE SCHEMA IF NOT EXISTS silver;
+CREATE SCHEMA IF NOT EXISTS gold;
+```
+
+### 4.1 Camada Bronze
+
+A camada Bronze deve receber os dados praticamente iguais aos arquivos CSV.
+
+Tabelas sugeridas:
+
+- `bronze.clientes`
+- `bronze.produtos`
+- `bronze.lojas`
+- `bronze.vendas`
+- `bronze.itens_venda`
+- `bronze.pagamentos`
+
+---
+
+### 4.2 Camada Silver
+
+Na camada Silver, faça tratamentos como:
+
+- Padronizar textos em maiúsculo.
+- Corrigir espaços em branco.
+- Garantir tipos de dados corretos.
+- Tratar valores nulos.
+- Criar campos derivados, se necessário.
+
+Tabelas sugeridas:
+
+- `silver.stg_clientes`
+- `silver.stg_produtos`
+- `silver.stg_lojas`
+- `silver.stg_vendas`
+- `silver.stg_itens_venda`
+- `silver.stg_pagamentos`
+
+---
+
+### 4.3 Camada Gold
+
+Crie um modelo dimensional com as seguintes tabelas:
+
+Dimensões:
+
+- `gold.dim_cliente`
+- `gold.dim_produto`
+- `gold.dim_loja`
+- `gold.dim_data`
+- `gold.dim_forma_pagamento`
+
+Fato:
+
+- `gold.fato_vendas`
+
+A tabela fato deve conter, no mínimo:
+
+- chave do cliente
+- chave do produto
+- chave da loja
+- chave da data
+- chave da forma de pagamento
+- quantidade vendida
+- valor unitário
+- valor bruto
+- desconto
+- valor líquido
+
+---
+
+## 5. Regras de negócio
+
+Considere:
+
+```text
+valor_bruto = quantidade * valor_unitario
+valor_liquido = valor_bruto - desconto
+```
+
+A data da venda deve alimentar a dimensão de data.
+
+---
+
+## 6. Relatório Power BI
+
+Crie um relatório simples com:
+
+1. Cartão: Faturamento Total.
+2. Cartão: Quantidade de Vendas.
+3. Cartão: Ticket Médio.
+4. Gráfico de colunas: Faturamento por mês.
+5. Gráfico de barras: Faturamento por loja.
+6. Gráfico de barras: Faturamento por categoria.
+7. Gráfico de pizza ou barras: Faturamento por forma de pagamento.
+8. Tabela: Top 10 produtos por faturamento.
+
+---
+
+## 7. Entregáveis
+
+Você deve entregar:
+
+1. Scripts Python utilizados.
+2. Scripts SQL utilizados, se houver.
+3. Arquivo `.pbix` do Power BI ou prints do relatório.
+4. Breve explicação do fluxo desenvolvido.
+
+---
+
+## 8. Observação
+
+Não é necessário criar uma solução perfeita. O objetivo é avaliar seu raciocínio, organização e capacidade de resolver problemas com dados.

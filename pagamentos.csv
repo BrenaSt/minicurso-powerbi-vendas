@@ -1,0 +1,1001 @@
+id_venda;forma_pagamento;valor_pago;status_pagamento
+1;Dinheiro;1907.74;Pago
+2;Cartão Débito;2059.4;Pago
+3;Dinheiro;1169.6;Pendente
+4;Cartão Débito;273.94;Pago
+5;Cartão Débito;674.92;Pago
+6;Cartão Crédito;637.83;Pago
+7;Cartão Débito;807.02;Pendente
+8;Cartão Crédito;1718.7;Pendente
+9;Cartão Crédito;595.73;Pendente
+10;Pix;16.8;Pago
+11;Boleto;512.88;Pendente
+12;Boleto;121.78;Pago
+13;Pix;1810.26;Pago
+14;Cartão Crédito;732.24;Pago
+15;Cartão Débito;948.84;Pago
+16;Pix;902.73;Pago
+17;Cartão Crédito;786.54;Pendente
+18;Pix;792.02;Pago
+19;Dinheiro;860.84;Pago
+20;Dinheiro;351.85;Pago
+21;Cartão Débito;246.5;Pago
+22;Boleto;707.01;Pago
+23;Boleto;1310.57;Pago
+24;Pix;102.88;Pago
+25;Boleto;1705.16;Pago
+26;Dinheiro;1364.32;Pago
+27;Boleto;1582.6;Pago
+28;Pix;839.25;Pago
+29;Dinheiro;1320.92;Pago
+30;Dinheiro;739.32;Pago
+31;Pix;1157.7;Pendente
+32;Dinheiro;810.12;Pago
+33;Cartão Débito;1512.49;Pago
+34;Boleto;895.85;Pago
+35;Pix;684.65;Pago
+36;Cartão Crédito;928.74;Pago
+37;Boleto;257.79;Pago
+38;Cartão Crédito;171.9;Pago
+39;Cartão Crédito;678.85;Pago
+40;Boleto;1508.46;Pendente
+41;Boleto;604.32;Pago
+42;Cartão Débito;592.03;Pago
+43;Pix;1886.37;Pendente
+44;Cartão Crédito;228.77;Pago
+45;Boleto;569.82;Pendente
+46;Boleto;585.39;Pago
+47;Cartão Crédito;1121.88;Pago
+48;Boleto;205.82;Pendente
+49;Cartão Crédito;258.09;Pago
+50;Cartão Crédito;162.24;Pago
+51;Dinheiro;2406.1;Pago
+52;Pix;999.94;Pago
+53;Boleto;904.57;Pago
+54;Dinheiro;308.16;Pago
+55;Dinheiro;640.21;Pago
+56;Pix;239.28;Pendente
+57;Pix;1556.98;Pendente
+58;Cartão Crédito;1409.54;Pago
+59;Boleto;490.02;Pendente
+60;Pix;554.14;Pago
+61;Boleto;136.15;Pago
+62;Boleto;729.03;Pendente
+63;Boleto;418.44;Pago
+64;Cartão Débito;790.41;Pendente
+65;Dinheiro;2265.09;Pago
+66;Cartão Débito;678.02;Pendente
+67;Boleto;405.35;Pendente
+68;Dinheiro;1641.55;Pago
+69;Pix;917.6;Pendente
+70;Pix;1684.1;Pago
+71;Dinheiro;1454.64;Pendente
+72;Dinheiro;1298.59;Pago
+73;Boleto;1392.45;Pago
+74;Cartão Crédito;557.91;Pendente
+75;Cartão Crédito;122.82;Pago
+76;Cartão Débito;823.53;Pendente
+77;Cartão Débito;903.24;Pago
+78;Boleto;1322.4;Pago
+79;Dinheiro;360.93;Pendente
+80;Cartão Débito;624.43;Pago
+81;Dinheiro;1057.03;Pago
+82;Pix;583.43;Pago
+83;Pix;1678.95;Pendente
+84;Pix;429.87;Pago
+85;Dinheiro;1130.21;Pendente
+86;Pix;2600.31;Pago
+87;Pix;1481.74;Pago
+88;Cartão Crédito;869.94;Pendente
+89;Cartão Débito;37.29;Pago
+90;Cartão Débito;153.41;Pendente
+91;Cartão Débito;184.02;Pendente
+92;Dinheiro;1536.0;Pago
+93;Pix;507.77;Pago
+94;Dinheiro;315.32;Pago
+95;Cartão Crédito;6.15;Pago
+96;Cartão Crédito;1106.95;Pago
+97;Cartão Débito;130.96;Pago
+98;Pix;342.71;Pago
+99;Boleto;1968.47;Pago
+100;Pix;1655.84;Pago
+101;Pix;526.85;Pago
+102;Cartão Débito;1505.16;Pago
+103;Pix;118.72;Pago
+104;Dinheiro;1434.54;Pago
+105;Cartão Crédito;703.85;Pago
+106;Boleto;576.42;Pago
+107;Cartão Crédito;698.55;Pendente
+108;Cartão Crédito;129.41;Pago
+109;Cartão Crédito;777.01;Pago
+110;Cartão Crédito;10.34;Pago
+111;Cartão Débito;423.36;Pago
+112;Pix;451.13;Pendente
+113;Boleto;101.64;Pago
+114;Cartão Débito;1157.15;Pago
+115;Cartão Débito;556.22;Pendente
+116;Boleto;195.72;Pendente
+117;Cartão Débito;214.42;Pago
+118;Pix;1388.66;Pago
+119;Cartão Crédito;542.65;Pago
+120;Cartão Crédito;561.98;Pago
+121;Boleto;643.14;Pago
+122;Pix;317.29;Pendente
+123;Boleto;544.03;Pago
+124;Cartão Débito;435.29;Pago
+125;Dinheiro;398.26;Pendente
+126;Cartão Débito;456.92;Pago
+127;Dinheiro;1212.85;Pago
+128;Boleto;686.23;Pago
+129;Cartão Débito;434.33;Pago
+130;Boleto;1467.46;Pago
+131;Dinheiro;1856.73;Pago
+132;Boleto;675.25;Pago
+133;Cartão Crédito;696.38;Pago
+134;Cartão Crédito;1176.74;Pago
+135;Cartão Crédito;776.32;Pago
+136;Pix;1815.02;Pendente
+137;Pix;407.28;Pago
+138;Pix;311.79;Pago
+139;Cartão Débito;385.34;Pago
+140;Boleto;917.72;Pago
+141;Pix;918.16;Pago
+142;Dinheiro;756.55;Pago
+143;Pix;1303.05;Pago
+144;Dinheiro;508.29;Pendente
+145;Cartão Crédito;1564.53;Pago
+146;Cartão Débito;641.78;Pago
+147;Boleto;1157.72;Pago
+148;Boleto;385.99;Pago
+149;Cartão Crédito;886.22;Pendente
+150;Boleto;595.25;Pago
+151;Cartão Crédito;686.59;Pago
+152;Pix;857.55;Pendente
+153;Boleto;587.49;Pendente
+154;Pix;1475.48;Pago
+155;Cartão Crédito;809.67;Pendente
+156;Dinheiro;174.37;Pago
+157;Cartão Crédito;206.84;Pago
+158;Boleto;491.44;Pago
+159;Dinheiro;723.63;Pago
+160;Dinheiro;1383.83;Pago
+161;Pix;150.6;Pago
+162;Boleto;1904.97;Pago
+163;Pix;2176.52;Pago
+164;Boleto;1455.41;Pendente
+165;Cartão Débito;24.56;Pago
+166;Pix;243.12;Pendente
+167;Cartão Débito;1580.26;Pago
+168;Cartão Débito;394.97;Pago
+169;Cartão Débito;1111.47;Pago
+170;Pix;1419.18;Pago
+171;Dinheiro;1126.09;Pago
+172;Boleto;475.79;Pago
+173;Boleto;1162.99;Pago
+174;Pix;720.3;Pago
+175;Boleto;638.04;Pago
+176;Pix;1912.37;Pendente
+177;Pix;1538.79;Pendente
+178;Boleto;301.0;Pendente
+179;Cartão Débito;1485.97;Pendente
+180;Cartão Crédito;888.56;Pago
+181;Boleto;925.93;Pendente
+182;Cartão Crédito;1819.93;Pendente
+183;Boleto;366.6;Pago
+184;Cartão Crédito;1521.59;Pago
+185;Boleto;1088.03;Pendente
+186;Cartão Crédito;1460.05;Pendente
+187;Dinheiro;802.18;Pago
+188;Dinheiro;712.59;Pago
+189;Cartão Crédito;673.93;Pago
+190;Cartão Crédito;477.11;Pendente
+191;Cartão Crédito;1073.16;Pago
+192;Dinheiro;1296.58;Pago
+193;Cartão Crédito;2004.58;Pendente
+194;Cartão Débito;232.62;Pago
+195;Cartão Crédito;1182.06;Pago
+196;Dinheiro;606.66;Pago
+197;Pix;846.12;Pendente
+198;Boleto;1042.36;Pendente
+199;Cartão Crédito;1043.19;Pago
+200;Boleto;1118.37;Pago
+201;Pix;1203.29;Pago
+202;Cartão Crédito;707.91;Pago
+203;Boleto;60.14;Pago
+204;Pix;107.41;Pendente
+205;Dinheiro;358.02;Pendente
+206;Pix;1626.31;Pago
+207;Boleto;241.83;Pago
+208;Pix;897.11;Pendente
+209;Cartão Crédito;1069.92;Pago
+210;Cartão Crédito;515.4;Pago
+211;Cartão Débito;643.8;Pago
+212;Cartão Débito;1790.99;Pago
+213;Cartão Débito;277.06;Pago
+214;Boleto;519.53;Pago
+215;Dinheiro;1999.92;Pago
+216;Boleto;914.07;Pendente
+217;Dinheiro;937.8;Pago
+218;Dinheiro;483.96;Pago
+219;Cartão Crédito;233.63;Pago
+220;Boleto;320.55;Pago
+221;Dinheiro;294.89;Pago
+222;Pix;1264.89;Pago
+223;Pix;32.7;Pago
+224;Boleto;397.86;Pago
+225;Cartão Crédito;262.53;Pendente
+226;Pix;1479.97;Pendente
+227;Boleto;870.07;Pago
+228;Dinheiro;379.46;Pendente
+229;Pix;1204.97;Pago
+230;Cartão Crédito;773.33;Pago
+231;Boleto;1174.31;Pago
+232;Pix;658.35;Pago
+233;Pix;1327.69;Pago
+234;Boleto;1229.0;Pago
+235;Cartão Débito;990.15;Pago
+236;Boleto;1580.89;Pago
+237;Pix;419.59;Pago
+238;Boleto;216.74;Pago
+239;Dinheiro;156.48;Pago
+240;Cartão Débito;532.93;Pago
+241;Boleto;1215.24;Pago
+242;Cartão Crédito;395.59;Pendente
+243;Dinheiro;1208.59;Pendente
+244;Dinheiro;742.4;Pago
+245;Boleto;104.31;Pago
+246;Cartão Crédito;757.02;Pendente
+247;Dinheiro;324.83;Pago
+248;Pix;940.23;Pago
+249;Dinheiro;916.23;Pago
+250;Cartão Débito;594.28;Pago
+251;Cartão Débito;1313.78;Pago
+252;Cartão Débito;692.77;Pendente
+253;Cartão Débito;2019.12;Pago
+254;Boleto;109.57;Pago
+255;Cartão Crédito;1582.62;Pago
+256;Dinheiro;812.05;Pago
+257;Cartão Crédito;1186.14;Pago
+258;Pix;218.04;Pago
+259;Pix;157.16;Pago
+260;Dinheiro;346.65;Pago
+261;Dinheiro;1581.36;Pago
+262;Pix;438.76;Pago
+263;Pix;863.72;Pendente
+264;Boleto;1533.94;Pendente
+265;Cartão Crédito;389.97;Pago
+266;Pix;705.89;Pago
+267;Pix;1854.53;Pendente
+268;Cartão Débito;165.77;Pago
+269;Dinheiro;1289.66;Pago
+270;Boleto;1386.12;Pago
+271;Pix;1232.68;Pago
+272;Cartão Crédito;1612.54;Pendente
+273;Dinheiro;1226.25;Pago
+274;Dinheiro;805.93;Pendente
+275;Dinheiro;823.8;Pendente
+276;Pix;654.43;Pendente
+277;Cartão Débito;553.66;Pago
+278;Cartão Débito;376.63;Pago
+279;Pix;1711.69;Pago
+280;Cartão Débito;398.53;Pago
+281;Dinheiro;93.13;Pago
+282;Dinheiro;733.01;Pago
+283;Cartão Crédito;262.2;Pendente
+284;Boleto;848.27;Pago
+285;Cartão Crédito;51.01;Pendente
+286;Cartão Crédito;1692.35;Pendente
+287;Cartão Crédito;643.35;Pago
+288;Cartão Crédito;127.1;Pago
+289;Cartão Crédito;373.62;Pago
+290;Pix;174.9;Pendente
+291;Cartão Débito;902.87;Pendente
+292;Cartão Débito;473.72;Pendente
+293;Pix;110.1;Pendente
+294;Pix;755.6;Pendente
+295;Dinheiro;34.74;Pago
+296;Cartão Débito;1320.27;Pago
+297;Dinheiro;508.83;Pago
+298;Dinheiro;2195.84;Pendente
+299;Dinheiro;1377.93;Pago
+300;Pix;493.88;Pago
+301;Boleto;356.34;Pago
+302;Boleto;547.94;Pago
+303;Cartão Crédito;1255.18;Pago
+304;Dinheiro;64.44;Pago
+305;Pix;1107.52;Pago
+306;Boleto;469.2;Pago
+307;Cartão Débito;329.56;Pago
+308;Pix;1098.58;Pendente
+309;Boleto;1081.16;Pago
+310;Pix;1562.59;Pago
+311;Dinheiro;1176.09;Pago
+312;Pix;234.74;Pendente
+313;Cartão Débito;790.06;Pago
+314;Boleto;351.7;Pendente
+315;Cartão Crédito;778.93;Pago
+316;Pix;1342.24;Pago
+317;Boleto;1602.37;Pago
+318;Boleto;459.72;Pago
+319;Cartão Débito;275.32;Pago
+320;Cartão Crédito;120.5;Pago
+321;Boleto;307.64;Pago
+322;Cartão Débito;1147.14;Pago
+323;Dinheiro;903.99;Pago
+324;Boleto;396.63;Pago
+325;Boleto;2610.47;Pago
+326;Dinheiro;1099.86;Pago
+327;Pix;1016.78;Pendente
+328;Dinheiro;1338.4;Pendente
+329;Cartão Débito;896.93;Pago
+330;Cartão Crédito;308.91;Pago
+331;Dinheiro;26.54;Pendente
+332;Pix;598.85;Pago
+333;Cartão Crédito;1346.66;Pendente
+334;Cartão Débito;695.94;Pago
+335;Cartão Crédito;967.35;Pago
+336;Cartão Débito;454.56;Pago
+337;Dinheiro;396.67;Pago
+338;Cartão Crédito;320.25;Pendente
+339;Pix;2945.16;Pendente
+340;Dinheiro;988.89;Pago
+341;Cartão Débito;315.5;Pago
+342;Pix;1797.02;Pago
+343;Dinheiro;665.92;Pendente
+344;Pix;776.41;Pendente
+345;Dinheiro;1048.43;Pendente
+346;Boleto;788.21;Pago
+347;Cartão Débito;417.34;Pago
+348;Cartão Débito;642.44;Pendente
+349;Dinheiro;815.01;Pago
+350;Cartão Débito;65.85;Pendente
+351;Dinheiro;503.35;Pago
+352;Pix;541.26;Pago
+353;Cartão Crédito;2071.02;Pago
+354;Dinheiro;85.87;Pago
+355;Boleto;1029.58;Pago
+356;Cartão Crédito;43.51;Pendente
+357;Boleto;476.3;Pago
+358;Cartão Crédito;1160.54;Pendente
+359;Pix;57.07;Pago
+360;Dinheiro;464.98;Pago
+361;Cartão Crédito;579.21;Pendente
+362;Cartão Crédito;340.14;Pendente
+363;Cartão Crédito;466.52;Pendente
+364;Cartão Débito;385.5;Pendente
+365;Cartão Débito;367.14;Pago
+366;Boleto;571.79;Pago
+367;Dinheiro;18.02;Pendente
+368;Boleto;303.35;Pendente
+369;Pix;1147.99;Pendente
+370;Cartão Débito;1814.99;Pago
+371;Pix;405.79;Pendente
+372;Cartão Crédito;1293.53;Pago
+373;Dinheiro;85.5;Pendente
+374;Pix;401.06;Pago
+375;Dinheiro;921.26;Pago
+376;Pix;705.12;Pago
+377;Dinheiro;1093.31;Pago
+378;Cartão Débito;263.55;Pago
+379;Pix;478.82;Pago
+380;Pix;1133.46;Pago
+381;Cartão Débito;214.09;Pendente
+382;Boleto;2167.93;Pago
+383;Boleto;528.18;Pago
+384;Pix;349.17;Pago
+385;Dinheiro;43.62;Pendente
+386;Dinheiro;2105.71;Pago
+387;Boleto;1070.41;Pago
+388;Cartão Débito;308.26;Pago
+389;Cartão Débito;488.6;Pago
+390;Dinheiro;267.3;Pago
+391;Pix;783.14;Pago
+392;Cartão Crédito;67.57;Pago
+393;Boleto;1305.66;Pendente
+394;Dinheiro;1840.61;Pago
+395;Pix;926.48;Pago
+396;Dinheiro;177.1;Pendente
+397;Pix;741.34;Pago
+398;Boleto;1141.96;Pago
+399;Cartão Débito;1178.13;Pago
+400;Dinheiro;929.01;Pago
+401;Cartão Crédito;348.24;Pendente
+402;Cartão Crédito;288.77;Pago
+403;Dinheiro;836.34;Pago
+404;Cartão Crédito;419.63;Pago
+405;Boleto;1076.45;Pago
+406;Cartão Crédito;1150.16;Pago
+407;Cartão Crédito;1293.19;Pendente
+408;Dinheiro;194.74;Pago
+409;Cartão Débito;567.93;Pago
+410;Boleto;281.24;Pago
+411;Dinheiro;806.73;Pago
+412;Cartão Crédito;869.35;Pago
+413;Pix;685.88;Pago
+414;Dinheiro;1748.56;Pendente
+415;Boleto;1006.4;Pago
+416;Boleto;1005.23;Pago
+417;Cartão Débito;89.18;Pago
+418;Cartão Débito;1831.41;Pendente
+419;Cartão Crédito;591.86;Pendente
+420;Boleto;1666.08;Pendente
+421;Dinheiro;768.77;Pago
+422;Cartão Débito;1438.42;Pago
+423;Cartão Crédito;1072.45;Pago
+424;Cartão Crédito;1691.75;Pago
+425;Dinheiro;277.63;Pendente
+426;Dinheiro;1323.55;Pago
+427;Pix;193.53;Pago
+428;Boleto;145.92;Pago
+429;Cartão Débito;11.24;Pago
+430;Cartão Débito;158.33;Pago
+431;Pix;104.0;Pago
+432;Cartão Débito;41.04;Pago
+433;Cartão Débito;984.84;Pago
+434;Cartão Crédito;660.88;Pendente
+435;Boleto;850.17;Pago
+436;Pix;1239.17;Pago
+437;Cartão Débito;334.08;Pago
+438;Dinheiro;1349.07;Pago
+439;Dinheiro;1017.06;Pendente
+440;Cartão Débito;1085.96;Pendente
+441;Dinheiro;681.81;Pendente
+442;Dinheiro;1564.63;Pago
+443;Pix;684.62;Pendente
+444;Dinheiro;101.39;Pago
+445;Dinheiro;973.35;Pago
+446;Pix;402.63;Pendente
+447;Cartão Débito;784.76;Pago
+448;Cartão Crédito;1110.21;Pago
+449;Boleto;618.47;Pago
+450;Cartão Crédito;1326.86;Pago
+451;Cartão Débito;139.56;Pago
+452;Pix;1281.42;Pendente
+453;Boleto;1263.22;Pendente
+454;Boleto;683.48;Pendente
+455;Boleto;1034.54;Pago
+456;Cartão Débito;1271.09;Pago
+457;Cartão Crédito;843.6;Pago
+458;Dinheiro;1068.72;Pendente
+459;Pix;987.97;Pendente
+460;Cartão Crédito;1249.42;Pago
+461;Cartão Débito;330.58;Pendente
+462;Pix;1989.33;Pago
+463;Pix;618.37;Pago
+464;Cartão Crédito;2287.14;Pago
+465;Boleto;1374.01;Pendente
+466;Pix;19.46;Pago
+467;Cartão Crédito;1296.36;Pago
+468;Cartão Crédito;738.32;Pago
+469;Cartão Débito;145.39;Pago
+470;Boleto;1274.51;Pago
+471;Boleto;676.57;Pendente
+472;Cartão Crédito;2179.72;Pago
+473;Dinheiro;745.1;Pago
+474;Dinheiro;1403.07;Pago
+475;Boleto;987.88;Pago
+476;Dinheiro;521.99;Pago
+477;Boleto;431.72;Pago
+478;Boleto;367.32;Pago
+479;Cartão Débito;463.77;Pendente
+480;Cartão Débito;926.37;Pago
+481;Boleto;23.68;Pago
+482;Dinheiro;1836.81;Pago
+483;Cartão Crédito;999.53;Pendente
+484;Pix;1098.46;Pendente
+485;Boleto;340.4;Pago
+486;Cartão Crédito;384.52;Pago
+487;Dinheiro;258.7;Pago
+488;Boleto;1140.4;Pago
+489;Dinheiro;558.43;Pendente
+490;Boleto;514.85;Pago
+491;Pix;961.85;Pago
+492;Boleto;1327.26;Pago
+493;Dinheiro;901.2;Pago
+494;Cartão Débito;624.8;Pago
+495;Cartão Crédito;376.48;Pago
+496;Cartão Crédito;198.48;Pago
+497;Cartão Crédito;849.96;Pago
+498;Pix;620.72;Pago
+499;Pix;60.38;Pago
+500;Cartão Débito;887.41;Pago
+501;Pix;318.06;Pago
+502;Dinheiro;2122.33;Pago
+503;Dinheiro;1539.81;Pago
+504;Dinheiro;426.1;Pago
+505;Pix;316.49;Pendente
+506;Cartão Crédito;25.49;Pago
+507;Cartão Débito;1552.66;Pendente
+508;Cartão Crédito;846.96;Pago
+509;Cartão Débito;28.55;Pago
+510;Pix;825.28;Pendente
+511;Pix;313.6;Pago
+512;Cartão Débito;233.95;Pago
+513;Dinheiro;484.64;Pago
+514;Dinheiro;746.57;Pago
+515;Boleto;539.81;Pendente
+516;Cartão Crédito;139.39;Pago
+517;Dinheiro;845.38;Pago
+518;Cartão Débito;303.94;Pago
+519;Dinheiro;595.15;Pago
+520;Boleto;1759.24;Pendente
+521;Pix;119.52;Pago
+522;Cartão Crédito;1920.26;Pago
+523;Dinheiro;1288.56;Pago
+524;Cartão Crédito;908.94;Pago
+525;Cartão Crédito;691.24;Pendente
+526;Dinheiro;1336.75;Pago
+527;Boleto;540.46;Pago
+528;Dinheiro;245.18;Pago
+529;Cartão Débito;1089.09;Pago
+530;Cartão Débito;1757.22;Pago
+531;Cartão Débito;213.77;Pago
+532;Cartão Débito;1592.71;Pago
+533;Cartão Débito;284.18;Pago
+534;Pix;678.96;Pendente
+535;Boleto;1068.88;Pago
+536;Pix;1274.89;Pendente
+537;Cartão Débito;413.6;Pago
+538;Cartão Crédito;1119.95;Pago
+539;Cartão Crédito;1868.93;Pendente
+540;Cartão Crédito;1310.0;Pago
+541;Pix;183.54;Pago
+542;Cartão Débito;853.83;Pendente
+543;Cartão Crédito;1589.99;Pago
+544;Pix;1097.67;Pendente
+545;Dinheiro;826.03;Pendente
+546;Dinheiro;376.14;Pendente
+547;Cartão Débito;336.16;Pago
+548;Pix;968.0;Pago
+549;Pix;319.27;Pago
+550;Cartão Crédito;442.46;Pendente
+551;Boleto;951.0;Pago
+552;Pix;669.11;Pago
+553;Cartão Crédito;459.05;Pago
+554;Cartão Débito;1292.96;Pago
+555;Dinheiro;279.17;Pago
+556;Cartão Crédito;736.89;Pago
+557;Dinheiro;318.72;Pago
+558;Pix;835.31;Pago
+559;Dinheiro;1197.89;Pendente
+560;Cartão Crédito;1426.53;Pendente
+561;Cartão Crédito;117.99;Pago
+562;Cartão Crédito;451.93;Pago
+563;Dinheiro;937.74;Pago
+564;Dinheiro;705.79;Pago
+565;Pix;307.4;Pago
+566;Boleto;908.51;Pendente
+567;Pix;962.31;Pendente
+568;Cartão Débito;585.81;Pago
+569;Boleto;1302.13;Pago
+570;Cartão Débito;1481.57;Pago
+571;Cartão Crédito;558.85;Pago
+572;Boleto;1794.01;Pago
+573;Pix;22.65;Pago
+574;Cartão Crédito;1613.46;Pendente
+575;Cartão Débito;1144.59;Pendente
+576;Dinheiro;826.29;Pago
+577;Cartão Crédito;630.05;Pendente
+578;Cartão Débito;1061.79;Pendente
+579;Cartão Crédito;144.82;Pago
+580;Cartão Débito;355.6;Pendente
+581;Boleto;583.89;Pendente
+582;Cartão Crédito;1208.41;Pago
+583;Cartão Débito;293.08;Pendente
+584;Boleto;1303.23;Pendente
+585;Pix;2361.57;Pago
+586;Pix;350.77;Pago
+587;Dinheiro;1397.9;Pago
+588;Cartão Débito;518.41;Pago
+589;Boleto;1069.94;Pago
+590;Boleto;506.46;Pago
+591;Boleto;489.55;Pendente
+592;Boleto;1043.68;Pago
+593;Dinheiro;740.57;Pendente
+594;Dinheiro;358.91;Pago
+595;Boleto;390.22;Pago
+596;Boleto;1097.4;Pago
+597;Boleto;1587.3;Pendente
+598;Boleto;440.84;Pago
+599;Cartão Débito;239.76;Pago
+600;Dinheiro;775.01;Pago
+601;Pix;1630.61;Pago
+602;Pix;803.28;Pago
+603;Cartão Débito;1338.38;Pendente
+604;Boleto;1227.11;Pago
+605;Cartão Crédito;1877.49;Pago
+606;Boleto;1594.56;Pendente
+607;Boleto;1322.27;Pago
+608;Pix;97.09;Pago
+609;Cartão Débito;733.49;Pago
+610;Dinheiro;499.14;Pago
+611;Pix;130.38;Pago
+612;Pix;572.84;Pendente
+613;Pix;896.53;Pago
+614;Cartão Crédito;1110.39;Pago
+615;Boleto;1525.25;Pago
+616;Dinheiro;116.39;Pago
+617;Pix;314.04;Pago
+618;Cartão Débito;951.48;Pago
+619;Cartão Crédito;772.89;Pendente
+620;Cartão Débito;632.67;Pago
+621;Boleto;835.81;Pago
+622;Pix;200.98;Pago
+623;Cartão Débito;697.5;Pago
+624;Dinheiro;1909.32;Pago
+625;Dinheiro;1015.77;Pendente
+626;Boleto;134.5;Pendente
+627;Cartão Débito;89.66;Pago
+628;Cartão Crédito;689.1;Pago
+629;Cartão Crédito;686.07;Pago
+630;Pix;1085.59;Pago
+631;Pix;1245.5;Pago
+632;Dinheiro;659.87;Pago
+633;Dinheiro;800.62;Pago
+634;Pix;85.9;Pago
+635;Pix;833.09;Pago
+636;Dinheiro;1049.01;Pendente
+637;Boleto;1622.03;Pago
+638;Dinheiro;250.32;Pago
+639;Cartão Débito;121.9;Pago
+640;Cartão Débito;500.13;Pendente
+641;Cartão Crédito;1497.63;Pago
+642;Cartão Débito;1321.07;Pago
+643;Cartão Débito;137.37;Pago
+644;Dinheiro;1053.71;Pendente
+645;Pix;319.4;Pago
+646;Boleto;50.93;Pago
+647;Pix;703.41;Pago
+648;Cartão Débito;780.0;Pendente
+649;Pix;1650.38;Pendente
+650;Pix;121.42;Pago
+651;Dinheiro;1331.04;Pago
+652;Pix;776.98;Pago
+653;Boleto;564.61;Pago
+654;Dinheiro;1209.34;Pago
+655;Boleto;811.59;Pendente
+656;Dinheiro;1100.17;Pago
+657;Dinheiro;1219.89;Pago
+658;Boleto;500.5;Pago
+659;Cartão Débito;1666.98;Pendente
+660;Boleto;1173.42;Pago
+661;Dinheiro;624.66;Pendente
+662;Cartão Crédito;1442.2;Pago
+663;Cartão Débito;650.29;Pago
+664;Boleto;1107.88;Pago
+665;Boleto;428.95;Pago
+666;Pix;1359.97;Pago
+667;Cartão Débito;129.38;Pago
+668;Boleto;1422.11;Pago
+669;Cartão Débito;391.97;Pago
+670;Dinheiro;250.93;Pendente
+671;Dinheiro;88.64;Pago
+672;Pix;1277.96;Pendente
+673;Pix;875.43;Pago
+674;Cartão Débito;350.57;Pago
+675;Pix;947.85;Pago
+676;Dinheiro;514.69;Pendente
+677;Pix;1633.57;Pago
+678;Dinheiro;1451.02;Pago
+679;Boleto;103.78;Pago
+680;Pix;689.04;Pago
+681;Pix;980.91;Pago
+682;Cartão Crédito;1130.12;Pago
+683;Dinheiro;1625.71;Pago
+684;Cartão Débito;2249.78;Pago
+685;Cartão Débito;756.7;Pago
+686;Cartão Débito;337.39;Pendente
+687;Cartão Crédito;307.6;Pago
+688;Dinheiro;498.52;Pago
+689;Pix;770.49;Pago
+690;Cartão Crédito;629.94;Pago
+691;Pix;147.2;Pago
+692;Cartão Débito;638.97;Pago
+693;Boleto;456.76;Pago
+694;Dinheiro;1230.8;Pago
+695;Cartão Débito;1754.64;Pago
+696;Pix;211.46;Pago
+697;Dinheiro;1148.64;Pago
+698;Boleto;131.8;Pendente
+699;Boleto;1039.5;Pendente
+700;Cartão Débito;395.96;Pago
+701;Boleto;1274.06;Pago
+702;Pix;1779.5;Pendente
+703;Boleto;1492.45;Pago
+704;Boleto;449.85;Pago
+705;Cartão Crédito;526.72;Pago
+706;Dinheiro;1441.94;Pago
+707;Dinheiro;1596.03;Pago
+708;Dinheiro;1482.13;Pago
+709;Boleto;255.15;Pendente
+710;Cartão Crédito;1625.54;Pendente
+711;Cartão Débito;1456.58;Pago
+712;Pix;830.87;Pago
+713;Cartão Débito;1191.96;Pago
+714;Boleto;1665.17;Pago
+715;Cartão Crédito;1524.98;Pendente
+716;Boleto;909.63;Pendente
+717;Cartão Débito;1338.36;Pago
+718;Cartão Crédito;469.32;Pago
+719;Dinheiro;1061.11;Pago
+720;Pix;1121.6;Pago
+721;Boleto;688.39;Pago
+722;Cartão Crédito;415.85;Pago
+723;Cartão Crédito;907.62;Pago
+724;Pix;157.19;Pago
+725;Boleto;196.76;Pago
+726;Dinheiro;624.29;Pago
+727;Dinheiro;1945.54;Pendente
+728;Cartão Crédito;769.81;Pago
+729;Pix;1231.65;Pago
+730;Pix;1714.77;Pago
+731;Cartão Crédito;631.48;Pendente
+732;Cartão Débito;785.58;Pendente
+733;Pix;587.3;Pago
+734;Cartão Crédito;1448.48;Pago
+735;Dinheiro;965.02;Pendente
+736;Pix;1122.44;Pago
+737;Boleto;380.24;Pago
+738;Boleto;1156.54;Pago
+739;Dinheiro;110.75;Pago
+740;Boleto;968.5;Pendente
+741;Cartão Crédito;2454.21;Pendente
+742;Dinheiro;1311.25;Pago
+743;Dinheiro;1747.37;Pago
+744;Cartão Débito;953.83;Pago
+745;Cartão Crédito;894.66;Pago
+746;Boleto;673.52;Pendente
+747;Dinheiro;394.99;Pago
+748;Dinheiro;274.16;Pendente
+749;Cartão Crédito;1089.63;Pago
+750;Pix;906.87;Pendente
+751;Pix;559.54;Pendente
+752;Cartão Crédito;1409.18;Pago
+753;Cartão Débito;40.27;Pago
+754;Cartão Débito;992.23;Pago
+755;Pix;1178.27;Pago
+756;Pix;757.76;Pendente
+757;Cartão Crédito;1548.15;Pendente
+758;Boleto;621.7;Pago
+759;Pix;1175.51;Pendente
+760;Cartão Débito;1515.82;Pago
+761;Cartão Débito;944.79;Pendente
+762;Cartão Débito;885.55;Pago
+763;Cartão Débito;1069.28;Pago
+764;Cartão Débito;2042.53;Pago
+765;Dinheiro;948.29;Pago
+766;Pix;1724.03;Pago
+767;Dinheiro;61.51;Pendente
+768;Boleto;169.38;Pendente
+769;Pix;296.99;Pendente
+770;Cartão Débito;770.96;Pago
+771;Pix;165.14;Pago
+772;Cartão Débito;1426.69;Pendente
+773;Dinheiro;344.72;Pago
+774;Boleto;93.25;Pago
+775;Boleto;268.41;Pendente
+776;Boleto;1407.75;Pendente
+777;Boleto;2254.22;Pago
+778;Dinheiro;276.44;Pendente
+779;Boleto;645.85;Pago
+780;Cartão Crédito;1268.26;Pago
+781;Cartão Crédito;773.46;Pago
+782;Dinheiro;586.16;Pendente
+783;Cartão Débito;278.89;Pago
+784;Dinheiro;487.67;Pago
+785;Cartão Débito;1692.75;Pendente
+786;Dinheiro;988.05;Pago
+787;Dinheiro;1197.2;Pago
+788;Cartão Débito;737.04;Pendente
+789;Cartão Crédito;248.45;Pago
+790;Boleto;828.37;Pago
+791;Dinheiro;806.7;Pago
+792;Dinheiro;1375.91;Pago
+793;Cartão Débito;1452.0;Pago
+794;Cartão Débito;34.01;Pago
+795;Boleto;69.93;Pendente
+796;Boleto;46.72;Pago
+797;Cartão Crédito;350.27;Pendente
+798;Cartão Crédito;761.93;Pago
+799;Cartão Crédito;150.44;Pago
+800;Boleto;676.05;Pago
+801;Boleto;792.1;Pago
+802;Cartão Débito;428.98;Pago
+803;Cartão Débito;1478.53;Pago
+804;Pix;1845.21;Pago
+805;Cartão Crédito;1454.28;Pago
+806;Cartão Débito;568.38;Pago
+807;Pix;668.18;Pago
+808;Dinheiro;1214.86;Pendente
+809;Dinheiro;242.59;Pago
+810;Cartão Crédito;1240.39;Pago
+811;Boleto;704.52;Pago
+812;Cartão Débito;1016.62;Pago
+813;Dinheiro;1181.75;Pendente
+814;Cartão Débito;1284.19;Pago
+815;Dinheiro;1739.32;Pago
+816;Cartão Crédito;655.5;Pendente
+817;Dinheiro;648.29;Pago
+818;Cartão Crédito;465.92;Pago
+819;Pix;226.13;Pago
+820;Boleto;1159.42;Pago
+821;Pix;714.38;Pendente
+822;Dinheiro;692.04;Pendente
+823;Pix;2398.54;Pago
+824;Cartão Débito;1312.61;Pago
+825;Cartão Débito;644.83;Pendente
+826;Cartão Crédito;534.64;Pago
+827;Pix;228.23;Pago
+828;Dinheiro;213.22;Pago
+829;Cartão Crédito;619.77;Pendente
+830;Dinheiro;152.76;Pago
+831;Cartão Débito;505.29;Pendente
+832;Dinheiro;300.66;Pago
+833;Cartão Crédito;1541.1;Pago
+834;Pix;909.85;Pago
+835;Cartão Débito;69.8;Pendente
+836;Dinheiro;155.01;Pago
+837;Cartão Crédito;421.17;Pago
+838;Boleto;1347.06;Pago
+839;Boleto;751.71;Pago
+840;Cartão Débito;146.81;Pendente
+841;Cartão Crédito;1076.66;Pago
+842;Dinheiro;293.16;Pendente
+843;Cartão Crédito;171.34;Pago
+844;Cartão Débito;615.4;Pago
+845;Dinheiro;724.38;Pago
+846;Boleto;1890.26;Pago
+847;Cartão Débito;526.43;Pago
+848;Boleto;153.55;Pendente
+849;Pix;725.06;Pago
+850;Pix;645.95;Pago
+851;Dinheiro;529.06;Pago
+852;Cartão Débito;57.34;Pago
+853;Pix;219.95;Pago
+854;Dinheiro;2052.26;Pago
+855;Boleto;1010.94;Pago
+856;Pix;113.98;Pago
+857;Cartão Débito;135.44;Pago
+858;Boleto;1031.78;Pago
+859;Boleto;681.41;Pago
+860;Dinheiro;277.66;Pago
+861;Boleto;799.83;Pago
+862;Cartão Débito;570.45;Pendente
+863;Dinheiro;768.51;Pago
+864;Cartão Crédito;796.86;Pago
+865;Pix;1098.3;Pago
+866;Cartão Débito;454.93;Pendente
+867;Boleto;1614.81;Pago
+868;Dinheiro;507.42;Pago
+869;Cartão Crédito;1129.41;Pago
+870;Dinheiro;1788.31;Pago
+871;Cartão Débito;874.56;Pendente
+872;Cartão Débito;810.72;Pago
+873;Cartão Débito;394.92;Pago
+874;Cartão Crédito;256.26;Pago
+875;Dinheiro;350.64;Pago
+876;Dinheiro;556.54;Pago
+877;Dinheiro;569.58;Pago
+878;Cartão Débito;83.68;Pago
+879;Cartão Débito;1603.88;Pendente
+880;Cartão Crédito;128.27;Pago
+881;Pix;1151.4;Pago
+882;Dinheiro;428.98;Pago
+883;Cartão Crédito;917.02;Pago
+884;Boleto;963.63;Pendente
+885;Dinheiro;539.79;Pendente
+886;Pix;113.31;Pago
+887;Cartão Crédito;1282.78;Pendente
+888;Pix;736.29;Pago
+889;Cartão Débito;1487.27;Pago
+890;Pix;280.98;Pago
+891;Cartão Crédito;1030.8;Pago
+892;Boleto;670.11;Pago
+893;Dinheiro;2276.32;Pago
+894;Cartão Crédito;731.0;Pago
+895;Cartão Crédito;771.14;Pago
+896;Boleto;2227.95;Pago
+897;Cartão Débito;671.61;Pago
+898;Cartão Crédito;878.97;Pago
+899;Boleto;1603.87;Pago
+900;Pix;221.7;Pago
+901;Boleto;1061.71;Pago
+902;Cartão Crédito;97.7;Pendente
+903;Cartão Crédito;1812.25;Pago
+904;Dinheiro;988.85;Pendente
+905;Boleto;79.95;Pendente
+906;Pix;1251.73;Pago
+907;Boleto;1039.93;Pago
+908;Cartão Débito;1735.6;Pendente
+909;Cartão Crédito;1102.13;Pago
+910;Boleto;242.99;Pago
+911;Cartão Crédito;157.26;Pago
+912;Boleto;393.56;Pago
+913;Pix;684.71;Pago
+914;Dinheiro;1580.48;Pendente
+915;Cartão Débito;733.44;Pago
+916;Dinheiro;210.91;Pago
+917;Pix;1415.8;Pago
+918;Cartão Débito;145.26;Pendente
+919;Boleto;1287.06;Pago
+920;Dinheiro;2209.25;Pago
+921;Dinheiro;517.43;Pendente
+922;Pix;532.1;Pago
+923;Cartão Crédito;1402.84;Pago
+924;Cartão Débito;1369.8;Pendente
+925;Boleto;1004.37;Pendente
+926;Pix;722.22;Pendente
+927;Dinheiro;1555.98;Pago
+928;Cartão Crédito;1414.15;Pago
+929;Pix;888.34;Pago
+930;Dinheiro;1584.47;Pago
+931;Pix;1334.93;Pago
+932;Cartão Débito;1235.5;Pago
+933;Pix;328.79;Pago
+934;Cartão Crédito;774.66;Pago
+935;Boleto;1783.92;Pago
+936;Boleto;1870.41;Pago
+937;Pix;224.69;Pago
+938;Cartão Crédito;449.09;Pago
+939;Boleto;719.48;Pendente
+940;Pix;1510.63;Pendente
+941;Boleto;1246.2;Pago
+942;Cartão Crédito;563.29;Pendente
+943;Pix;1016.2;Pendente
+944;Boleto;1412.2;Pago
+945;Cartão Débito;218.54;Pago
+946;Dinheiro;1004.95;Pago
+947;Cartão Débito;1515.59;Pago
+948;Cartão Débito;1409.72;Pendente
+949;Cartão Crédito;642.96;Pago
+950;Cartão Crédito;1675.18;Pago
+951;Boleto;1107.52;Pago
+952;Cartão Crédito;529.57;Pago
+953;Dinheiro;128.84;Pendente
+954;Cartão Crédito;654.36;Pendente
+955;Cartão Débito;565.41;Pago
+956;Pix;165.0;Pago
+957;Cartão Débito;419.26;Pago
+958;Pix;414.37;Pendente
+959;Cartão Débito;1560.3;Pago
+960;Cartão Crédito;578.55;Pago
+961;Dinheiro;1448.14;Pago
+962;Boleto;711.03;Pago
+963;Cartão Débito;1062.6;Pago
+964;Dinheiro;368.16;Pago
+965;Cartão Crédito;598.27;Pendente
+966;Boleto;1207.01;Pendente
+967;Pix;878.7;Pendente
+968;Pix;376.41;Pago
+969;Cartão Crédito;1269.29;Pago
+970;Cartão Crédito;2163.46;Pendente
+971;Boleto;850.78;Pago
+972;Cartão Débito;234.83;Pago
+973;Cartão Crédito;129.71;Pago
+974;Boleto;664.51;Pago
+975;Pix;1036.09;Pendente
+976;Pix;54.81;Pendente
+977;Dinheiro;2233.05;Pago
+978;Cartão Crédito;519.03;Pendente
+979;Dinheiro;1749.53;Pendente
+980;Cartão Crédito;335.32;Pendente
+981;Boleto;57.86;Pago
+982;Pix;768.9;Pendente
+983;Boleto;736.34;Pago
+984;Cartão Crédito;96.39;Pago
+985;Pix;783.44;Pago
+986;Cartão Crédito;429.52;Pago
+987;Boleto;998.58;Pendente
+988;Dinheiro;947.99;Pago
+989;Cartão Débito;475.27;Pendente
+990;Boleto;458.38;Pago
+991;Dinheiro;1505.12;Pendente
+992;Cartão Débito;509.23;Pago
+993;Pix;319.77;Pago
+994;Dinheiro;654.71;Pago
+995;Cartão Crédito;657.42;Pago
+996;Pix;1062.08;Pago
+997;Boleto;291.66;Pendente
+998;Cartão Débito;499.84;Pago
+999;Pix;154.98;Pendente
+1000;Dinheiro;302.68;Pago
