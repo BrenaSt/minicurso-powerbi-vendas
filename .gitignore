@@ -1,0 +1,29 @@
+# ===== Material de apoio do grupo (não vai para o repositório) =====
+# Divisão da apresentação (PDF exportado do Claude Doc)
+/Divis*apresenta*.pdf
+# Fórmulas DAX em Markdown (já explicadas no guia)
+/MEDIDAS_DAX.md
+
+# ===== Power BI =====
+# Backup do relatório (o .pbix principal continua versionado)
+powerbi/*_backup.pbix
+powerbi/*.pbix.bak
+# Arquivos temporários do Power BI Desktop
+.pbi/
+*.pbix.tmp
+~$*
+
+# ===== Arquivos a excluir manualmente =====
+_para_excluir/
+
+# ===== Python / Jupyter =====
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ===== Sistema e editor =====
+.DS_Store
+Thumbs.db
+.vscode/
