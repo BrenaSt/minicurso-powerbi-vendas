@@ -1,8 +1,11 @@
 # 🛒 Pipeline de Dados — Varejo
 
-> **Informações do minicurso**
-> Minicurso proposto na disciplina de **Inteligência de Negócios (BI)** da **FAGEN**, pelo professor responsável **José Eduardo**. Curso de **Gestão da Informação** da **Universidade Federal de Uberlândia (UFU)**.  
-> **Alunos responsáveis:** Brena Stephany, Jessica Lara, Ana Luiza, Diego Xavier e Camila Gomes.
+| Informações do minicurso | |
+|---|---|
+| **Disciplina** | Inteligência de Negócios (BI) · FAGEN |
+| **Professor responsável** | José Eduardo |
+| **Curso** | Gestão da Informação · Universidade Federal de Uberlândia (UFU) |
+| **Alunos responsáveis** | Brena Stephany, Jessica Lara, Ana Luiza, Diego Xavier e Camila Gomes |
 
 Material do minicurso de Power BI (disciplina de Inteligência de Negócio) — projeto de construção de um pipeline de dados completo para uma empresa varejista, utilizando Python e Power BI, seguindo a arquitetura em camadas **Bronze → Silver → Gold**. As camadas Bronze e Silver são gravadas em **CSV** e a Gold em **Parquet** (pasta `data/`), e o Power BI lê a camada Gold diretamente desses arquivos. Não é preciso instalar banco de dados.
 

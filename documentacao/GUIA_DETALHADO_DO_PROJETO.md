@@ -1,8 +1,11 @@
 # Guia detalhado do projeto — do CSV ao dashboard
 
-> **Informações do minicurso**
-> Minicurso proposto na disciplina de **Inteligência de Negócios (BI)** da **FAGEN**, pelo professor responsável **José Eduardo**. Curso de **Gestão da Informação** da **Universidade Federal de Uberlândia (UFU)**.  
-> **Alunos responsáveis:** Brena Stephany, Jessica Lara, Ana Luiza, Diego Xavier e Camila Gomes.
+| Informações do minicurso | |
+|---|---|
+| **Disciplina** | Inteligência de Negócios (BI) · FAGEN |
+| **Professor responsável** | José Eduardo |
+| **Curso** | Gestão da Informação · Universidade Federal de Uberlândia (UFU) |
+| **Alunos responsáveis** | Brena Stephany, Jessica Lara, Ana Luiza, Diego Xavier e Camila Gomes |
 
 Este guia explica, passo a passo, como os dados saem de arquivos CSV, passam pelo Python, são gravados em arquivos (CSV na Bronze e na Silver, Parquet na Gold, uma pasta por camada) e chegam ao Power BI. Foi escrito para quem **nunca** fez esse caminho.
 

@@ -1,8 +1,11 @@
 # Resumo do fluxo do projeto
 
-> **Informações do minicurso**
-> Minicurso proposto na disciplina de **Inteligência de Negócios (BI)** da **FAGEN**, pelo professor responsável **José Eduardo**. Curso de **Gestão da Informação** da **Universidade Federal de Uberlândia (UFU)**.  
-> **Alunos responsáveis:** Brena Stephany, Jessica Lara, Ana Luiza, Diego Xavier e Camila Gomes.
+| Informações do minicurso | |
+|---|---|
+| **Disciplina** | Inteligência de Negócios (BI) · FAGEN |
+| **Professor responsável** | José Eduardo |
+| **Curso** | Gestão da Informação · Universidade Federal de Uberlândia (UFU) |
+| **Alunos responsáveis** | Brena Stephany, Jessica Lara, Ana Luiza, Diego Xavier e Camila Gomes |
 
 > Versão completa, passo a passo: [`GUIA_DETALHADO_DO_PROJETO.md`](GUIA_DETALHADO_DO_PROJETO.md)
 
