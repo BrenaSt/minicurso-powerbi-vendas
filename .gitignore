@@ -1,6 +1,8 @@
 # ===== Material de apoio do grupo (não vai para o repositório) =====
 # Divisão da apresentação (PDF exportado do Claude Doc)
 /Divis*apresenta*.pdf
+# Guia rápido do apresentador (PDF só para o grupo)
+/Guia_rapido_do_apresentador.pdf
 # Fórmulas DAX em Markdown (já explicadas no guia)
 /MEDIDAS_DAX.md
 

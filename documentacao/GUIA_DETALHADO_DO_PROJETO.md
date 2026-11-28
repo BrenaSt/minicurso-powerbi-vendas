@@ -1,5 +1,9 @@
 # Guia detalhado do projeto — do CSV ao dashboard
 
+> **Informações do minicurso**
+> Minicurso proposto na disciplina de **Inteligência de Negócios (BI)** da **FAGEN**, pelo professor responsável **José Eduardo**. Curso de **Gestão da Informação** da **Universidade Federal de Uberlândia (UFU)**.  
+> **Alunos responsáveis:** Brena Stephany, Jessica Lara, Ana Luiza, Diego Xavier e Camila Gomes.
+
 Este guia explica, passo a passo, como os dados saem de arquivos CSV, passam pelo Python, são gravados em arquivos (CSV na Bronze e na Silver, Parquet na Gold, uma pasta por camada) e chegam ao Power BI. Foi escrito para quem **nunca** fez esse caminho.
 
 > Resumo de uma página: [`FLUXO_DO_PROJETO.md`](FLUXO_DO_PROJETO.md) · Como rodar: [`../README.md`](../README.md)
@@ -16,9 +20,9 @@ O minicurso tem cinco apresentadores. Cada um vai apresentar as seguintes partes
 | 2 | Conexão Parquet → Power BI e modelagem | 6.1, 6.2, **6.2.1** e **6.2.2** | Passo a passo da conexão, relações e o **dicionário de cada tabela e coluna**, com os tratamentos |
 | 3 | DAX (medidas e coluna adicional) | 7 (e 6.3) | Cada medida linha a linha, com conferência numérica |
 | 4 | Visualização dos dados | 6.4, 9 e **9.8** | Visual a visual, análises sugeridas e mapa "pergunta → gráfico" |
-| 5 | Edição visual | 8, 8.1, **8.2** e **8.3** | Antes e depois, ajustes, checklist de acabamento, **fundo da página e filtros no topo** |
+| 5 | Edição visual | 8, 8.1, **8.2**, **8.3** e **8.4** | Antes e depois, ajustes, checklist de acabamento, **fundo da página e filtros no topo** e o resultado final |
 
-Todos devem ler a seção 0 (vocabulário) e o [`FLUXO_DO_PROJETO.md`](FLUXO_DO_PROJETO.md). Problemas comuns de todas as partes estão na seção 11.
+Todos devem ler a seção 0 (vocabulário) e o [`FLUXO_DO_PROJETO.md`](FLUXO_DO_PROJETO.md). Problemas comuns de todas as partes estão na seção 11. Quem participa do minicurso pode usar a mesma tabela para ir direto à etapa que quer acompanhar.
 
 ---
 
@@ -96,12 +100,12 @@ O que o Parquet faz melhor que o CSV:
 | **Sem problemas de separador, aspas e acentos** | No CSV, o `;`, a vírgula decimal e a codificação de caracteres (`ç`, `ã`) podem quebrar a leitura em outro computador ou idioma. O Parquet não tem esse problema. |
 | **Padrão do mercado de dados** | É o formato usado em data lakes e em ferramentas como Spark, Databricks e Microsoft Fabric. Aprender aqui vale fora do minicurso. |
 
-Pontos de atenção, para ser honesto com os participantes:
+Pontos de atenção:
 - Com os poucos milhares de linhas deste projeto, o ganho de tamanho e de velocidade é **pequeno**. A escolha também serve para mostrar como se trabalha em projetos reais, em que os dados são grandes.
 - Parquet **não é legível a olho nu**. Por isso a conferência visual foi deixada para as camadas Bronze e Silver, em CSV.
 - É preciso a biblioteca `pyarrow` no Python, que o notebook instala na segunda célula. O Power BI não precisa de nada extra.
 
-**Resumo para falar em voz alta:** *"Bronze e Silver em CSV para a gente poder abrir e conferir. Gold em Parquet porque é o que o Power BI lê: menor, mais rápido e já com os tipos certos."*
+**Resumo:** *Bronze e Silver ficam em CSV para dar para abrir e conferir. A Gold fica em Parquet porque é o que o Power BI lê: menor, mais rápido e já com os tipos certos.*
 
 ### 3.2 Como a pasta é organizada
 O notebook cria a pasta `data/` (na raiz do projeto) com uma subpasta por camada:
@@ -124,7 +128,7 @@ Em teoria o pipeline poderia passar os dados de uma camada para outra só na mem
 1. **Mantém a arquitetura em camadas visível:** dá para abrir a pasta e ver o que cada etapa produziu.
 2. **Cria pontos de verificação:** qualquer pessoa confere a Silver abrindo o arquivo, antes de chegar à Gold.
 3. **Permite rodar a partir de uma camada:** para mexer só na Gold, basta ter a Silver pronta.
-4. **Ajuda a ensinar:** cada passo tem uma saída concreta para mostrar.
+4. **Facilita o aprendizado:** cada passo tem uma saída concreta para consultar.
 
 O custo é pequeno (poucos arquivos, de 2 a 120 KB).
 
@@ -222,15 +226,15 @@ Uma verificação final confirma que a combinação `id_venda + seq_item` não t
 ### 4.6 Conferência final
 A última célula lista cada arquivo gerado, por camada, com o tamanho em KB.
 
-### 4.7 Usando IA para tratar os dados (para quem apresenta esta parte)
+### 4.7 Usando IA para tratar os dados
 
-No minicurso esta etapa **não é codada ao vivo**: o foco é entender a estrutura e saber pedir ajuda à IA. O roteiro abaixo serve para mostrar e para a plateia reproduzir.
+O foco desta etapa é entender a estrutura do tratamento e saber pedir ajuda à IA. O roteiro abaixo pode ser reproduzido por qualquer pessoa.
 
 **1. Descreva a tabela e o objetivo, não só "limpe os dados".** Um bom prompt tem: o formato do arquivo, as colunas com um exemplo de cada, o problema e o resultado esperado.
 
 > *Exemplo:* "Tenho o arquivo `clientes.csv` (separador `;`) com as colunas id_cliente, nome_cliente, cpf_cnpj (número), cidade, uf, tipo_cliente e data_cadastro (texto `2023-08-17`). Escreva código pandas para: tirar espaços e deixar os textos em maiúsculo, converter `cpf_cnpj` em texto com 11 dígitos preenchendo zeros à esquerda, converter `data_cadastro` para data e remover duplicados por `id_cliente`. Explique cada linha."
 
-**2. Peça a explicação linha a linha antes de rodar.** Se ninguém do grupo consegue explicar uma linha, ela não entra no pipeline.
+**2. Peça a explicação linha a linha antes de rodar.** Se você não consegue explicar uma linha, ela não entra no pipeline.
 
 **3. Valide o resultado da IA** (a IA erra com confiança). Rode estas conferências antes e depois do tratamento:
 
@@ -246,7 +250,7 @@ print(df["valor_liquido"].sum())   # um total conferido à mão ou em outra font
 
 **5. Uma armadilha real deste projeto.** O `cpf_cnpj` foi lido como **número**, e números não guardam zeros à esquerda: um CPF `00123456789` virava `123456789`. A correção foi ler como texto e preencher com `zfill(11)`. É um bom exemplo de erro que a IA não avisa e só a conferência mostra. *(Neste conjunto de dados fictícios todos os documentos, inclusive os de pessoa jurídica, têm 11 dígitos.)*
 
-**6. O que mostrar na tela, sem digitar:** a célula de configuração das pastas, a carga da Bronze com as contagens (`✅ bronze/...csv — N linhas`), as células de tratamento da Silver (seção 4.4) e a pasta `data/` com os arquivos gerados.
+**6. O que conferir no notebook:** a célula de configuração das pastas, a carga da Bronze com as contagens (`✅ bronze/...csv — N linhas`), as células de tratamento da Silver (seção 4.4) e a pasta `data/` com os arquivos gerados.
 
 ---
 
@@ -421,7 +425,7 @@ Criada na camada Gold a partir das **datas de venda distintas**. Cobre todos os 
 
 > **O que a fato não traz:** `status_venda` (`FINALIZADA`/`CANCELADA`) e `status_pagamento` (`PAGO`/`PENDENTE`) existem na Silver, mas **não foram levados para a Gold**. Por isso as vendas canceladas entram no faturamento (seção 10).
 
-### 6.2.2 Perguntas para a plateia (modelagem)
+### 6.2.2 Perguntas para fixar a modelagem
 - **Por que não uma tabela única?** Repetir cliente, produto e loja em cada linha de venda aumenta o tamanho, dificulta corrigir um dado (mudar o nome de uma loja exigiria alterar milhares de linhas) e deixa o filtro menos claro. Na estrela, cada dimensão guarda o dado uma vez.
 - **Por que a data é uma dimensão?** Para ter ano, mês, trimestre e dia da semana prontos e ordenar os meses com `mes_venda`.
 - **O que muda quando o relatório é aberto em outro computador?** Os dados já importados continuam no `.pbix`; só a **atualização** depende do caminho dos arquivos Parquet (parâmetro `PastaGold`, seção 6.1).
@@ -453,7 +457,7 @@ Desconto Total        = SUM('gold fato_vendas'[desconto])
 | 9 | **Faturamento por Forma de Pagamento** | *Gráfico de pizza* → Legenda: `dim_forma_pagamento[forma_pagamento]` · Valores: `Faturamento Total` · Rótulos: categoria, valor e %. |
 | 10 | **Top 10 Produtos por Faturamento** | *Tabela* → colunas `Ranking Produto`, `nome_produto`, `categoria`, `% do Faturamento Total`, `% Acumulado Produtos`, `Faturamento Total`, `Qtd Itens Vendidos`. No painel **Filtros**, em *Filtro no visual*: `Ranking Produto` **é menor ou igual a** `10` |
 
-A primeira versão do dashboard está em [`imagens/dashboard_inicial.png`](imagens/dashboard_inicial.png) (útil para mostrar o antes e o depois das medidas). Dicas de formatação usadas no relatório: títulos grandes e coloridos, fundo claro com cartões brancos, rótulos de dados ligados nos gráficos, formato de exibição "Mil" nos valores grandes.
+A primeira versão do dashboard está em [`imagens/dashboard_inicial.png`](imagens/dashboard_inicial.png) (útil para comparar o antes e o depois das medidas). Dicas de formatação usadas no relatório: títulos grandes e coloridos, fundo claro com cartões brancos, rótulos de dados ligados nos gráficos, formato de exibição "Mil" nos valores grandes.
 
 ---
 
@@ -688,7 +692,7 @@ RETURN
 
 
 ### 8.2 Checklist de edição visual (passo a passo)
-Para quem apresenta a edição visual: o dado já está certo, o objetivo agora é o dashboard ser **lido em poucos segundos**. Mostre o [`dashboard_inicial.png`](imagens/dashboard_inicial.png) contra o [`dashboard.png`](imagens/dashboard.png) e siga a ordem:
+O dado já está certo; o objetivo agora é o dashboard ser **lido em poucos segundos**. Compare o [`dashboard_inicial.png`](imagens/dashboard_inicial.png) com o [`dashboard.png`](imagens/dashboard.png) e siga a ordem:
 
 1. **Ordem de leitura.** Cartões no topo (números-chave), tendência no meio (gráfico mensal), detalhe embaixo ou ao lado (Top 10, categoria, loja, pagamento).
 2. **Tema e cores.** *Exibição → Temas* para trocar a paleta de todo o relatório de uma vez. Use poucas cores e o mesmo significado de cor em todos os visuais.
@@ -701,7 +705,7 @@ Para quem apresenta a edição visual: o dado já está certo, o objetivo agora 
 9. **Teste final.** Veja o relatório em tela cheia, limpe as segmentações e confira se os cartões batem com os números esperados **com o filtro de página `status_produto = ATIVO`**: Faturamento Total 674,30 Mil, Qtd Vendas 951, Ticket Médio 709,05, Qtd Itens 8,49 Mil e Desconto Total 20,76 Mil. Sem o filtro de página (todos os produtos) seriam 832,27 Mil, 1.000, 832,27, 10,49 Mil e 26,17 Mil.
 
 ### 8.3 Fundo da página e filtros no topo
-Responsável: quem apresenta a **edição visual**. O objetivo é dar ao dashboard uma moldura que agrupe os visuais por tipo de medida e abrir espaço, no topo, para os filtros.
+O objetivo é dar ao dashboard uma moldura que agrupe os visuais por tipo de medida e abrir espaço, no topo, para os filtros.
 
 **Fundo: "Tela de fundo" ou "Papel de parede"?** Use a **Tela de fundo**.
 - **Tela de fundo** (*Formato da página → Tela de fundo*) é a imagem que fica atrás dos visuais, **dentro da área da página**. É onde a imagem deste projeto vai.
@@ -745,7 +749,7 @@ O cabeçalho tem 64 px de altura e os filtros ficam em **dois cartões separados
 
 **Filtros do dashboard: duas segmentações no topo e um filtro de página**
 
-*Segmentações no topo (a plateia clica):*
+*Segmentações no topo (quem usa o relatório clica):*
 1. **Período** (`'gold dim_data'[data_venda]`, estilo *Entre*, de 01/01/2026 a 15/05/2026). Permite recortar qualquer intervalo (um mês, uma semana, o trecho parcial de maio) sem depender de clicar numa barra, e mostra o recorte escolhido de forma explícita.
 2. **Cidade da loja** (`'gold dim_loja'[cidade]`, estilo *Lado a lado*). As 10 lojas ficam em 7 cidades, número que cabe em uma linha no topo. Permite comparar cidades no Top 10 e na evolução mensal ("O Produto 074 é o primeiro em todas as cidades?", seção 9.4) e manter a seleção visível, o que o clique numa barra não faz. Se algum nome quebrar em duas linhas (como "BELO HORIZONTE"), reduza a fonte para 14.
 
@@ -757,9 +761,9 @@ O cabeçalho tem 64 px de altura e os filtros ficam em **dois cartões separados
 **Por que filtro de página e não segmentação (e por que é a conduta adequada):**
 - **É uma premissa de negócio, não uma exploração.** Produto inativo não faz parte do universo que se quer analisar. Segmentações servem para o público explorar; premissas devem estar fixas.
 - **Vale para todos os visuais ao mesmo tempo.** Cartões, gráficos e Top 10 analisam o mesmo conjunto de produtos, então não surgem números que não fecham entre si (como o `% Fat.` e o `% Acum.` divergindo).
-- **Evita erro de leitura.** Com uma segmentação, bastaria alguém clicar em "Todos" para os números mudarem sem que a plateia perceba por quê.
-- **Mantém a tela limpa.** O topo fica para os filtros que a plateia realmente usa.
-- **Deve ser dita em voz alta.** Fixar o filtro é correto desde que a premissa seja **comunicada**: acrescente uma frase no relatório (por exemplo, no rodapé: "Considera apenas produtos ativos") e avise na apresentação.
+- **Evita erro de leitura.** Com uma segmentação, bastaria alguém clicar em "Todos" para os números mudarem sem que o leitor perceba por quê.
+- **Mantém a tela limpa.** O topo fica para os filtros que o leitor realmente usa.
+- **Deve ser comunicada.** Fixar o filtro é correto desde que a premissa apareça para quem lê: acrescente uma frase no relatório (por exemplo, no rodapé: "Considera apenas produtos ativos").
 
 **Efeito nos números (conferência):** o conjunto tem 65 produtos ativos e 15 inativos.
 
@@ -851,7 +855,7 @@ Isto não usa as medidas atuais, mas é a análise mais importante para discutir
 
 
 ### 9.8 Como escolher o gráfico (pergunta → visual)
-Para quem apresenta a visualização: comece sempre pela **pergunta de negócio**, depois escolha o gráfico.
+Comece sempre pela **pergunta de negócio**, depois escolha o gráfico.
 
 | Pergunta | Visual | Exemplo no dashboard | Cuidado |
 |---|---|---|---|
@@ -862,13 +866,13 @@ Para quem apresenta a visualização: comece sempre pela **pergunta de negócio*
 | Quais itens e seus números exatos? | Tabela | Top 10 produtos | Poucas colunas; destaque o ranking |
 | Os poucos itens concentram o resultado? | Colunas + linha de % acumulado (Pareto) | Curva ABC (9.3) | Explique a linha de acumulado |
 
-Roteiro de apresentação: (1) faça a pergunta, (2) mostre o visual que a responde, (3) leia a **conclusão em uma frase** (por exemplo, "Alimentos concentra 28,2% do faturamento"), (4) clique num filtro e mostre como a resposta muda. Fecha com a discussão da seção 10: 26,5% do faturamento vêm de vendas canceladas.
+Como ler um visual: (1) identifique a pergunta que ele responde, (2) escreva a **conclusão em uma frase** (por exemplo, "Alimentos concentra 28,2% do faturamento"), (3) clique num filtro e veja como a resposta muda. Feche com a seção 10: 26,5% do faturamento vêm de vendas canceladas.
 
 ---
 
 ## 10. Pontos de atenção encontrados na revisão
 
-Estes itens foram observados ao revisar o projeto e valem uma discussão no minicurso, porque são situações reais de análise de dados. A coluna *Situação* indica o que já foi tratado no dashboard atual.
+Estes itens foram observados ao revisar o projeto e valem uma reflexão, porque são situações reais de análise de dados. A coluna *Situação* indica o que já foi tratado no dashboard atual.
 
 | # | Ponto | Situação |
 |---|---|---|

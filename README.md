@@ -1,5 +1,9 @@
 # 🛒 Pipeline de Dados — Varejo
 
+> **Informações do minicurso**
+> Minicurso proposto na disciplina de **Inteligência de Negócios (BI)** da **FAGEN**, pelo professor responsável **José Eduardo**. Curso de **Gestão da Informação** da **Universidade Federal de Uberlândia (UFU)**.  
+> **Alunos responsáveis:** Brena Stephany, Jessica Lara, Ana Luiza, Diego Xavier e Camila Gomes.
+
 Material do minicurso de Power BI (disciplina de Inteligência de Negócio) — projeto de construção de um pipeline de dados completo para uma empresa varejista, utilizando Python e Power BI, seguindo a arquitetura em camadas **Bronze → Silver → Gold**. As camadas Bronze e Silver são gravadas em **CSV** e a Gold em **Parquet** (pasta `data/`), e o Power BI lê a camada Gold diretamente desses arquivos. Não é preciso instalar banco de dados.
 
 ---
@@ -220,7 +224,7 @@ Conectado aos arquivos Parquet da pasta `data/gold/`, o relatório conta com:
 **Tabela:**
 - Top 10 produtos por faturamento — filtrado via medida DAX de ranking
 
-**Segmentações de dados (filtros interativos):** a página atual do relatório não tem segmentações. Sugestão para o minicurso: adicionar Ano, Loja e Categoria do produto.
+**Filtros:** o topo da página tem duas segmentações (**Período** e **Cidade da loja**) e um filtro de página fixo (`status_produto = ATIVO`). Veja a seção 8.3 do guia.
 
 **Pontos de atenção** (detalhes em [`documentacao/GUIA_DETALHADO_DO_PROJETO.md`](documentacao/GUIA_DETALHADO_DO_PROJETO.md), seção 10): as vendas canceladas entram no faturamento, maio é um mês parcial e os meses aparecem em inglês e fora de ordem.
 
