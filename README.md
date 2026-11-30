@@ -199,11 +199,14 @@ Granularidade: **um item de venda por linha** (cada produto dentro de cada venda
 | `id_loja` | int | Chave para dim_loja |
 | `sk_data` | int | Chave para dim_data |
 | `sk_forma_pagamento` | int | Chave para dim_forma_pagamento |
+| `status_venda` | texto | `FINALIZADA` ou `CANCELADA` |
+| `status_pagamento` | texto | `PAGO` ou `PENDENTE` |
 | `quantidade` | int | Quantidade vendida |
 | `valor_unitario` | float | Valor unitário do produto |
 | `valor_bruto` | float | quantidade × valor_unitario |
 | `desconto` | float | Desconto aplicado |
 | `valor_liquido` | float | valor_bruto − desconto |
+| `valor_pago` | float | Valor pago da venda inteira (repetido em cada item da venda; não some, use `valor_liquido`) |
 
 ---
 
@@ -227,9 +230,9 @@ Conectado aos arquivos Parquet da pasta `data/gold/`, o relatório conta com:
 **Tabela:**
 - Top 10 produtos por faturamento — filtrado via medida DAX de ranking
 
-**Filtros:** o topo da página tem duas segmentações (**Período** e **Cidade da loja**) e um filtro de página fixo (`status_produto = ATIVO`). Veja a seção 8.3 do guia.
+**Filtros:** o topo da página tem duas segmentações (**Período** e **Cidade da loja**) e um filtro de página fixo (`status_produto = ATIVO`); as medidas básicas consideram só vendas `FINALIZADA`. Veja a seção 8.3 do guia.
 
-**Pontos de atenção** (detalhes em [`documentacao/GUIA_DETALHADO_DO_PROJETO.md`](documentacao/GUIA_DETALHADO_DO_PROJETO.md), seção 10): as vendas canceladas entram no faturamento, maio é um mês parcial e os meses aparecem em inglês e fora de ordem.
+**Pontos de atenção** (detalhes em [`documentacao/GUIA_DETALHADO_DO_PROJETO.md`](documentacao/GUIA_DETALHADO_DO_PROJETO.md), seção 10): maio é um mês parcial e os meses aparecem em inglês e fora de ordem.
 
 ---
 

@@ -33,4 +33,4 @@ Cinco cartões (vendas, faturamento, ticket médio, itens, desconto), quatro gr�
 Python (com `pandas`, `numpy` e `pyarrow`), VSCode e Power BI Desktop. Quem só quer abrir o Power BI nem precisa rodar o pipeline, pois a pasta `data/` já está no repositório. Não há banco de dados nem senha: o pipeline gera a pasta `data/` e o Power BI lê os arquivos dela. Instruções completas no [`README.md`](../README.md).
 
 ## Pontos de atenção (detalhes no guia, seção 10)
-Vendas canceladas entram no faturamento (26,5% do total) · maio é um mês parcial (tratado com média diária) · meses ainda ordenados por valor no gráfico · total do Top 10 mostra o total da empresa.
+Maio é um mês parcial (tratado com média diária) · meses ainda ordenados por valor no gráfico · total do ranking de produtos mostra o total geral.

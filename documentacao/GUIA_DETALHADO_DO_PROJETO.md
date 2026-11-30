@@ -217,12 +217,12 @@ O notebook começa lendo os arquivos da **Silver**. Tudo é montado em Python, c
 
 `fato_vendas` — **uma linha por item vendido** (2.975 linhas). Montada assim:
 1. Parte dos itens (`stg_itens_venda`).
-2. Junta a venda (`id_cliente`, `id_loja`, `data_venda`).
-3. Junta o pagamento (`forma_pagamento`) e traz a chave `sk_forma_pagamento`.
+2. Junta a venda (`id_cliente`, `id_loja`, `data_venda`, `status_venda`).
+3. Junta o pagamento (`forma_pagamento`, `valor_pago`, `status_pagamento`) e traz a chave `sk_forma_pagamento`.
 4. Traz a chave `sk_data` de `dim_data`.
 5. Seleciona as colunas finais e cria `sk_venda`.
 
-Colunas: `sk_venda`, `id_venda`, `seq_item`, `id_cliente`, `id_produto`, `id_loja`, `sk_data`, `sk_forma_pagamento`, `quantidade`, `valor_unitario`, `valor_bruto`, `desconto`, `valor_liquido`.
+Colunas: `sk_venda`, `id_venda`, `seq_item`, `id_cliente`, `id_produto`, `id_loja`, `sk_data`, `sk_forma_pagamento`, `status_venda`, `status_pagamento`, `quantidade`, `valor_unitario`, `valor_bruto`, `desconto`, `valor_liquido`, `valor_pago`.
 
 Uma verificação final confirma que a combinação `id_venda + seq_item` não tem duplicatas. Por fim as 6 tabelas são gravadas em `data/gold/` (um `.parquet` por tabela).
 
@@ -263,11 +263,11 @@ Depois de rodar o notebook, a pasta `data/` deve ter **18 arquivos** (6 por cama
 
 ```python
 f = pd.read_parquet(DIR_GOLD / "fato_vendas.parquet")
-print(f.shape)                           # (2975, 13)
+print(f.shape)                           # (2975, 16)
 print(round(f["valor_liquido"].sum(), 2))  # 832265.1
 ```
 
-Totais esperados na `fato_vendas`: faturamento (soma de `valor_liquido`) de **832.265,10**, **10.491** itens (soma de `quantidade`), desconto de **26.170,92** e **1.000** vendas distintas. São os mesmos números dos cartões do dashboard.
+Totais esperados na `fato_vendas`: faturamento (soma de `valor_liquido`) de **832.265,10**, **10.491** itens (soma de `quantidade`), desconto de **26.170,92** e **1.000** vendas distintas. São os totais de **todos** os itens, sem filtro de produto nem de status; os cartões do dashboard mostram valores menores por causa dos filtros (seções 7.1 e 8.3).
 
 ---
 
@@ -420,13 +420,16 @@ Criada na camada Gold a partir das **datas de venda distintas**. Cobre todos os 
 | `id_loja` | Chave → `dim_loja` | Onde foi vendido | 1 a 10 |
 | `sk_data` | Chave → `dim_data` | Quando foi vendido | `20260101` a `20260515` |
 | `sk_forma_pagamento` | Chave → `dim_forma_pagamento` | Como foi pago | 1 a 5 |
+| `status_venda` | Atributo | Situação da venda (repetida em cada item da venda) | `FINALIZADA`, `CANCELADA` |
+| `status_pagamento` | Atributo | Situação do pagamento da venda | `PAGO`, `PENDENTE` |
 | `quantidade` | Medida | Unidades do item | 1 a 6 |
 | `valor_unitario` | Medida | Preço cobrado por unidade, em R$ (não coincide com `preco_tabela` nestes dados fictícios) | 4,11 a 159,86 |
 | `valor_bruto` | Medida (calculada) | `quantidade × valor_unitario` | 4,33 a 959,04 |
 | `desconto` | Medida | Desconto do item, em R$ (cerca de metade dos itens tem desconto) | 0,00 a 95,17 |
 | `valor_liquido` | Medida (calculada) | `valor_bruto − desconto`: é o que o **Faturamento Total** soma | 4,33 a 959,04 |
+| `valor_pago` | Medida (por venda) | Valor pago da venda **inteira**, igual à soma do `valor_liquido` dos itens dela. Aparece repetido em cada item, então **não deve ser somado**: use `valor_liquido` | — |
 
-> **O que a fato não traz:** `status_venda` (`FINALIZADA`/`CANCELADA`) e `status_pagamento` (`PAGO`/`PENDENTE`) existem na Silver, mas **não foram levados para a Gold**. Por isso as vendas canceladas entram no faturamento (seção 10).
+> **Atenção ao `status_venda`:** vendas `CANCELADA` continuam na fato. Para não contá-las no faturamento, filtre `status_venda = FINALIZADA` (seção 10).
 
 ### 6.2.2 Perguntas para fixar a modelagem
 - **Por que não uma tabela única?** Repetir cliente, produto e loja em cada linha de venda aumenta o tamanho, dificulta corrigir um dado (mudar o nome de uma loja exigiria alterar milhares de linhas) e deixa o filtro menos claro. Na estrela, cada dimensão guarda o dado uma vez.
@@ -485,7 +488,7 @@ Mais a coluna calculada **`Mês (PT)`** em `dim_data`.
 
 ### 7.1 Três ideias que explicam todas as fórmulas
 
-1. **Medida × coluna.** Uma *coluna calculada* é calculada uma vez por linha e fica guardada. Uma **medida** é calculada na hora, **de novo a cada filtro**. Por isso `Faturamento Total` mostra 832 mil no cartão, 201 mil em janeiro e 97 mil na Loja 01, com a mesma fórmula.
+1. **Medida × coluna.** Uma *coluna calculada* é calculada uma vez por linha e fica guardada. Uma **medida** é calculada na hora, **de novo a cada filtro**. Por isso `Faturamento Total` mostra 498 mil no cartão, 116 mil em janeiro e 57 mil na Loja 01, com a mesma fórmula.
 2. **Contexto de filtro.** É "o que está filtrado agora": o mês da coluna do gráfico, a loja clicada, a categoria da barra. A medida enxerga esse contexto automaticamente.
 3. **`CALCULATE` muda o contexto.** `CALCULATE(medida, filtro)` calcula a medida *com outro filtro*. É a função mais importante do DAX. `ALL(...)` dentro dela significa "ignore os filtros desta tabela/coluna".
 
@@ -495,30 +498,49 @@ Leitura de uma medida com `VAR` e `RETURN`: `VAR` cria uma variável (um valor g
 ### 7.2 Pasta `Basicas`
 
 ```DAX
-Faturamento Total = SUM('gold fato_vendas'[valor_liquido])
+Faturamento Total =
+CALCULATE(
+    SUM('gold fato_vendas'[valor_liquido]),
+    'gold fato_vendas'[status_venda] = "FINALIZADA"
+)
 ```
 | Parte | Significado |
 |---|---|
 | `SUM(...)` | Soma todos os valores da coluna |
 | `'gold fato_vendas'[valor_liquido]` | Coluna `valor_liquido` da tabela fato (quantidade × valor unitário − desconto, calculado na camada Silver) |
+| `CALCULATE(..., filtro)` | Refaz a soma com um filtro a mais |
+| `'gold fato_vendas'[status_venda] = "FINALIZADA"` | Só entram vendas finalizadas; as canceladas ficam de fora |
 
-*Conferência:* 832.265,10 no total. É a soma de **todos** os itens, inclusive de vendas canceladas (veja a seção 9.7).
+*Conferência:* com o filtro de página `status_produto = ATIVO`, 498.170,29. Sem o filtro de página (todos os produtos, só vendas finalizadas), 611.562,55.
 
 ```DAX
-Qtd Vendas = DISTINCTCOUNT('gold fato_vendas'[id_venda])
+Qtd Vendas =
+CALCULATE(
+    DISTINCTCOUNT('gold fato_vendas'[id_venda]),
+    'gold fato_vendas'[status_venda] = "FINALIZADA"
+)
 ```
-`DISTINCTCOUNT` conta valores **diferentes**. A fato tem uma linha por *item*, e uma venda tem vários itens, então contar linhas inflaria o número. Contando `id_venda` distintos, o resultado é 1.000 vendas.
+`DISTINCTCOUNT` conta valores **diferentes**. A fato tem uma linha por *item*, e uma venda tem vários itens, então contar linhas inflaria o número. Contando `id_venda` distintos, o resultado é 704 vendas (743 sem o filtro de página).
 
 ```DAX
 Ticket Médio = DIVIDE([Faturamento Total], [Qtd Vendas])
 ```
-`DIVIDE(a, b)` é a divisão segura: se `b` for zero ou vazio, devolve vazio em vez de erro. Resultado: 832.265,10 ÷ 1.000 = **832,27** por venda.
+`DIVIDE(a, b)` é a divisão segura: se `b` for zero ou vazio, devolve vazio em vez de erro. Resultado: 498.170,29 ÷ 704 = **707,63** por venda. Como usa as duas medidas acima, já considera só vendas finalizadas.
 
 ```DAX
-Qtd Itens Vendidos = SUM('gold fato_vendas'[quantidade])
-Desconto Total     = SUM('gold fato_vendas'[desconto])
+Qtd Itens Vendidos =
+CALCULATE(
+    SUM('gold fato_vendas'[quantidade]),
+    'gold fato_vendas'[status_venda] = "FINALIZADA"
+)
+
+Desconto Total =
+CALCULATE(
+    SUM('gold fato_vendas'[desconto]),
+    'gold fato_vendas'[status_venda] = "FINALIZADA"
+)
 ```
-Somas simples. *Conferência:* 10.491 itens e 26.170,92 de desconto (26,17 mil no cartão).
+Somas com o mesmo filtro de status. *Conferência:* 6.239 itens e 15.461,78 de desconto (15.462 no cartão).
 
 
 ### 7.3 Pasta `Evolução Mensal`
@@ -570,7 +592,7 @@ Filtros de loja, categoria etc. **continuam valendo**, porque o `ALL` só atinge
 Variação % Média Diária =
 DIVIDE([Faturamento Médio por Dia] - [Média Diária Mês Anterior], [Média Diária Mês Anterior])
 ```
-(atual − anterior) ÷ anterior. *Conferência:* Fev +3,6% · Mar −18,6% · Abr +7,8% · Mai +11,2%. Janeiro fica vazio.
+(atual − anterior) ÷ anterior. *Conferência:* Fev +17,7% · Mar −30,1% · Abr +13,5% · Mai +12,5%. Janeiro fica vazio.
 
 ```DAX
 Situação do Mês =
@@ -617,9 +639,9 @@ DIVIDE(
 | `CALCULATE(..., ALLSELECTED('gold dim_produto'))` | Denominador: o faturamento com o filtro **da linha** (o produto individual) removido, mas mantendo os filtros que vêm de fora da tabela: `status_produto`, segmentadores de categoria, loja e data |
 | `DIVIDE` | Divide com segurança |
 
-*Conferência (com o filtro de página `status_produto = ATIVO`, seção 8.3):* Produto 074 = 15.845,69 ÷ 674.303,03 = **2,3%**, o mesmo valor da primeira linha de `% Acumulado Produtos`, e a linha de total fecha em **100%**.
+*Conferência (com o filtro de página `status_produto = ATIVO`, seção 8.3):* Produto 074 = 12.702,90 ÷ 498.170,29 = **2,5%**, o mesmo valor da primeira linha de `% Acumulado Produtos`, e a linha de total fecha em **100%**.
 
-> **Por que `ALLSELECTED` e não `ALL`?** A primeira versão usava `ALL('gold dim_produto')`. O `ALL` remove **todos** os filtros da tabela de produtos, inclusive `status_produto = ATIVO`. Resultado: o denominador continuava sendo 832.265,10 (com inativos) e o `% Fat.` do produto 074 saía 1,9%, enquanto `% Acumulado Produtos` (que já usava `ALLSELECTED`) saía 2,3% na mesma linha, e o total da coluna fechava em 81,0%. Com `ALLSELECTED`, as três medidas da pasta `Participação` seguem a mesma regra: "participação dentro do que está selecionado".
+> **Por que `ALLSELECTED` e não `ALL`?** A primeira versão usava `ALL('gold dim_produto')`. O `ALL` remove **todos** os filtros da tabela de produtos, inclusive `status_produto = ATIVO`. Resultado: o denominador continuava sendo 611.562,55 (com inativos) e o `% Fat.` do produto 074 saía 2,1%, enquanto `% Acumulado Produtos` (que já usava `ALLSELECTED`) saía 2,5% na mesma linha, e o total da coluna fechava em 81,5%. Com `ALLSELECTED`, as três medidas da pasta `Participação` seguem a mesma regra: "participação dentro do que está selecionado".
 >
 > *Atenção:* se um dia o visual receber um filtro Top N de produtos, o `ALLSELECTED` passará a tratar só esses produtos como total. E se você quiser "participação no total de produtos ativos da empresa, mesmo com uma categoria filtrada", use `ALLEXCEPT('gold dim_produto', 'gold dim_produto'[status_produto])` no lugar do `ALLSELECTED`.
 
@@ -642,7 +664,7 @@ RANKX(
 | `DESC` | Do maior para o menor (1º = maior faturamento) |
 | `DENSE` | Empates não pulam posições (1, 2, 2, 3) |
 
-Uso: a tabela Top 10 tem o filtro "Ranking Produto ≤ 10". *Conferência:* Produto 074 = 1º, Produto 031 = 10º.
+Uso: a tabela Top 10 tem o filtro "Ranking Produto ≤ 10". *Conferência:* Produto 074 = 1º, Produto 060 = 10º.
 
 ```DAX
 % Acumulado Produtos =
@@ -666,7 +688,7 @@ RETURN
 | `VAR Total = SUMX(Tab, [@Fat])` | Soma de todos os produtos |
 | `DIVIDE(Acumulado, Total)` | Fração acumulada |
 
-*Conferência:* com o filtro `status_produto = ATIVO`: 1º = 2,3% · 5º = 11,1% · 10º = **20,8%**. Sem esse filtro (todos os produtos): 1º = 1,9% · 5º = 9,2% · 10º = 17,4%.
+*Conferência:* com o filtro `status_produto = ATIVO`: 1º = 2,5% · 5º = 11,3% · 10º = **21,5%**. Sem esse filtro (todos os produtos): 1º = 2,1% · 5º = 9,5% · 10º = 17,9%.
 
 
 
@@ -687,11 +709,11 @@ RETURN
 |---|---|---|
 | 1 | **Meses fora de ordem** (Jan, Fev, Abr, Mar, Mai): o visual está ordenado por valor | Mais opções (⋯) do visual → *Classificar eixo* → `Mês (PT)` → *Classificar em ordem crescente*. Confirme também *Classificar por coluna* na `Mês (PT)` |
 | 2 | **Linha suavizada** mostra uma "queda" suave que não existe entre pontos | *Formatar → Linhas → Tipo de linha → Linha reta*, ligue os marcadores |
-| 3 | **Eixo da linha começa em 5 mil**, o que exagera as variações | Defina o mínimo do eixo secundário em 0, ou deixe o eixo oculto e mantenha os rótulos |
-| 4 | **Linha "Total" da Top 10** mostra Rk "1", 100% e 832.265,10 (total da empresa) | *Formatar → Totais* → desligar |
+| 3 | **Eixo da linha começa em 3 mil**, o que exagera as variações | Defina o mínimo do eixo secundário em 0, ou deixe o eixo oculto e mantenha os rótulos |
+| 4 | **Linha "Total" da Top 10** mostra Rk "1", 100% e 498.170,29 (total geral, não o das linhas visíveis) | *Formatar → Totais* → desligar |
 | 5 | **Coluna 1** vazia na tabela `medidas` | **Ocultar**, sem excluir: na *Visão de Modelo* (ou no painel Dados), botão direito em `Coluna 1` → **Ocultar na visualização de relatório**. A tabela passa a aparecer só com as medidas. Para excluir de verdade, a coluna veio da opção *Inserir dados*, então a remoção é no Power Query (**Transformar dados** → consulta `medidas` → botão direito na coluna → **Remover** → *Fechar e aplicar*). Salve uma cópia do `.pbix` antes |
-| 6 | **Pizza** sem nome das formas de pagamento | Rótulos de detalhes: *Categoria, valor e porcentagem* (ou ligue a legenda) |
-| 7 | **Rótulos sobrepostos** no gráfico mensal (6,5 Mil sobre 201 Mil) | Rótulos da linha acima do ponto; ou só nas colunas e a linha no tooltip |
+| 6 | **Pizza**: nome das formas de pagamento | Resolvido: a legenda identifica cada forma e os rótulos trazem valor e porcentagem |
+| 7 | **Rótulos sobrepostos** no gráfico mensal (3.740 sobre 116 Mil) | Rótulos da linha acima do ponto; ou só nas colunas e a linha no tooltip |
 
 
 ### 8.2 Checklist de edição visual (passo a passo)
@@ -703,9 +725,9 @@ O dado já está certo; o objetivo agora é o dashboard ser **lido em poucos seg
 4. **Títulos claros.** *Formatar → Geral → Título*: diga o que o visual mostra ("Faturamento por Forma de Pagamento"), com fonte e tamanho consistentes.
 5. **Rótulos legíveis.** Ligue rótulos de dados onde ajudam, evite sobreposição e use unidades (Mil, %) iguais entre os visuais.
 6. **Honestidade do gráfico.** Linha reta, eixo começando em 0 e meses em ordem cronológica (ajustes 1 a 3 da seção 8.1).
-7. **Limpeza.** Desligue o total da Top 10 e ative os nomes na pizza (ajustes 4 e 6 da 8.1); oculte a "Coluna 1" da tabela `medidas` (ajuste 5).
+7. **Limpeza.** Desligue o total da Top 10 (ajuste 4 da 8.1); oculte a "Coluna 1" da tabela `medidas` (ajuste 5).
 8. **Interações.** Clique numa barra e veja o resto reagir. Se algum visual não deve ser filtrado por outro: *Formato → Editar interações*.
-9. **Teste final.** Veja o relatório em tela cheia, limpe as segmentações e confira se os cartões batem com os números esperados **com o filtro de página `status_produto = ATIVO`**: Faturamento Total 674,30 Mil, Qtd Vendas 951, Ticket Médio 709,05, Qtd Itens 8,49 Mil e Desconto Total 20,76 Mil. Sem o filtro de página (todos os produtos) seriam 832,27 Mil, 1.000, 832,27, 10,49 Mil e 26,17 Mil.
+9. **Teste final.** Veja o relatório em tela cheia, limpe as segmentações e confira se os cartões batem com os números esperados **com o filtro de página `status_produto = ATIVO`**: Faturamento Total 498,17 Mil, Qtd Vendas 704, Ticket Médio 707,63, Qtd Itens 6,24 Mil e Desconto Total 15,46 Mil. Sem o filtro de página (todos os produtos) seriam 611,56 Mil, 743, 823,10, 7,72 Mil e 19,35 Mil.
 
 ### 8.3 Fundo da página e filtros no topo
 O objetivo é dar ao dashboard uma moldura que agrupe os visuais por tipo de medida e abrir espaço, no topo, para os filtros.
@@ -772,11 +794,11 @@ O cabeçalho tem 64 px de altura e os filtros ficam em **dois cartões separados
 
 | Cartão | Com o filtro de página (ATIVO) | Sem filtro (todos) |
 |---|---|---|
-| Faturamento Total | 674.303,03 | 832.265,10 |
-| Qtd Vendas | 951 | 1.000 |
-| Ticket Médio | 709,05 | 832,27 |
-| Qtd Itens Vendidos | 8.491 | 10.491 |
-| Desconto Total | 20.760,67 | 26.170,92 |
+| Faturamento Total | 498.170,29 | 611.562,55 |
+| Qtd Vendas | 704 | 743 |
+| Ticket Médio | 707,63 | 823,10 |
+| Qtd Itens Vendidos | 6.239 | 7.716 |
+| Desconto Total | 15.461,78 | 19.349,86 |
 
 Todas as medidas da pasta `Participação` usam `ALLSELECTED` (seção 7.4), que **respeita** o filtro de página, então o `% do Faturamento Total` fecha em 100% com ele. Se você comparar com versões antigas do dashboard ou com o `.pbix` sem o filtro, lembre que os totais eram os da coluna da direita.
 
@@ -786,24 +808,24 @@ Todas as medidas da pasta `Participação` usam `ALLSELECTED` (seção 7.4), que
 
 Esta é a página montada com o fundo, os dois filtros no topo (**Período** e **Cidade da loja**) e os visuais nas posições da seção 8.3. Use a imagem como referência de "como deve ficar" ao final da edição visual.
 
-**Conferência: todos os visuais fecham com o filtro ATIVO na página.** O filtro de página `status_produto = ATIVO` está valendo para a página inteira, e os números batem:
+**Conferência: todos os visuais fecham com o filtro ATIVO na página e as medidas filtrando vendas finalizadas.** O filtro de página `status_produto = ATIVO` está valendo para a página inteira, e os números batem:
 
 | Visual | Valor na página |
 |---|---|
-| Qtd Total de Vendas | 951 |
-| Desconto Total | 20.761 |
-| Qtd Itens Vendidos | 8.491 (aparece como "8 Mil") |
-| Ticket Médio | 709,05 |
-| Faturamento Total | 674.303 |
-| Top 10 (linha de total) | 674.303,03 e 8.491 itens |
-| Pizza, Mês, Loja e Categoria | cada gráfico soma cerca de 674 mil |
+| Qtd Total de Vendas | 704 |
+| Desconto Total | 15.462 |
+| Qtd Itens Vendidos | 6.239 (aparece como "6 Mil") |
+| Ticket Médio | 707,63 |
+| Faturamento Total | 498.170 |
+| Ranking de produtos (linha de total) | 498.170,29 e 6.239 itens |
+| Pizza, Mês, Loja e Categoria | cada gráfico soma cerca de 498 mil |
 
-Se um cartão ou gráfico mostrar 832 mil, o filtro ATIVO está só em um visual: arraste `status_produto` para **Filtros nesta página**.
+Se um cartão ou gráfico mostrar 612 mil, o filtro ATIVO está só em um visual: arraste `status_produto` para **Filtros nesta página**.
 
 Pontos ainda visíveis na imagem, para ajustar se quiser:
 - Os meses aparecem fora de ordem (Jan, Fev, Abr, Mar, Mai). Classifique o eixo por `Mês (PT)` em ordem crescente (ajuste 1 da seção 8.1).
 - O título do cartão está escrito "Tiket Médio" e deve ser "Ticket Médio".
-- No gráfico mensal, os rótulos da linha (5123, 5386...) ficam sobre as colunas e o eixo da direita começa em 4.500 (ajustes 3 e 7 da seção 8.1).
+- No gráfico mensal, os rótulos da linha (3740, 4401...) ficam sobre as colunas e o eixo da direita começa em 3.000 (ajustes 3 e 7 da seção 8.1).
 
 ---
 
@@ -816,14 +838,14 @@ Matriz com **Mês (PT)** nas linhas e as medidas nas colunas:
 
 | Mês | Faturamento Total | Dias com Vendas | Média Diária | Média Mês Anterior | Variação % | Situação |
 |---|---|---|---|---|---|---|
-| Jan | 200.670 | 31 | 6.473 | | | Completo |
-| Fev | 187.699 | 28 | 6.704 | 6.473 | +3,6% | Completo |
-| Mar | 169.163 | 31 | 5.457 | 6.704 | −18,6% | Completo |
-| Abr | 176.543 | 30 | 5.885 | 5.457 | +7,8% | Completo |
-| Mai | 98.190 | 15 | 6.546 | 5.885 | +11,2% | Parcial (até 15/05) |
+| Jan | 115.948 | 31 | 3.740 | | | Completo |
+| Fev | 123.226 | 28 | 4.401 | 3.740 | +17,7% | Completo |
+| Mar | 95.332 | 31 | 3.075 | 4.401 | −30,1% | Completo |
+| Abr | 104.756 | 30 | 3.492 | 3.075 | +13,5% | Completo |
+| Mai | 58.909 | 15 | 3.927 | 3.492 | +12,5% | Parcial (até 15/05) |
 
 *Formatação:* ícones ou cor condicional (verde/vermelho) na coluna Variação %.
-*Leitura:* **março foi o pior ritmo** (−18,6%), e abril e maio recuperaram. O total de maio parecia uma queda de −44%, mas o ritmo diário subiu.
+*Leitura:* **março foi o pior ritmo** (−30,1%), e abril e maio recuperaram. O total de maio parecia uma queda de −44%, mas o ritmo diário subiu.
 *Pergunta para a turma:* por que o total engana aqui e a média não?
 
 ### 9.2 Cartões de contexto com segmentação de mês
@@ -833,8 +855,8 @@ Uma segmentação por `Mês (PT)` + cartões de **Faturamento Médio por Dia**, 
 Gráfico de **colunas e linha**: eixo X = `nome_produto` (ordenado por Faturamento Total decrescente), colunas = Faturamento Total, linha (eixo secundário, 0–100%) = `% Acumulado Produtos`.
 
 *O que os dados mostram:*
-- O Top 10 soma **17,4%** do faturamento. São necessários **33 produtos (de 80) para 50%** e **58 para 80%**.
-- O maior produto vale 1,9%, e o menor, 0,75% (percentuais sobre **todos** os produtos; com o filtro `status_produto = ATIVO` os valores sobem, pois o total diminui).
+- O Top 10 soma **21,5%** do faturamento. São necessários **27 produtos (de 65) para 50%** e **48 para 80%**.
+- O maior produto (Produto 074) vale 2,5%, e o menor, 0,87% (percentuais sobre os produtos ativos; sem o filtro de página, o maior vale 2,1% e o menor, 0,59%).
 - **A regra 80/20 não vale aqui.** As vendas são pulverizadas, o que é uma descoberta para discutir (o catálogo é equilibrado, sem produtos-estrela).
 
 ### 9.4 Interação: o Top 10 muda por loja, categoria ou mês?
@@ -845,16 +867,15 @@ Como `Ranking Produto` e as duas porcentagens respeitam as segmentações (por u
 - **Por categoria:** use `% do Faturamento Total` num gráfico de barras por `categoria`. Funciona porque o `ALLSELECTED('gold dim_produto')` do denominador remove o filtro da categoria da barra (mantendo status, segmentadores, loja e data), e cada barra vira "categoria ÷ total selecionado".
 - **Por loja:** a mesma medida **não serve** (o denominador manteria o filtro da loja e daria 100% em todas). Exercício: criar `% do Faturamento Total (Loja)` trocando `ALLSELECTED('gold dim_produto')` por `ALLSELECTED('gold dim_loja')`.
 
-*O que os dados mostram:* Alimentos 28,2% · Limpeza 16,7% · Padaria 13,6% · Hortifruti 12,3% · Higiene 11,6% · Bebidas 9,5% · Açougue 8,0%. As lojas variam de 8,8% (Loja 10) a 11,7% (Loja 01).
+*O que os dados mostram:* Alimentos 30,6% · Limpeza 15,8% · Padaria 14,6% · Higiene 11,9% · Bebidas 11,8% · Hortifruti 11,2% · Açougue 4,1%. As lojas variam de 8,3% (Loja 10) a 11,4% (Loja 01).
 
 ### 9.6 Dica de ferramenta (tooltip) personalizada
 Crie uma página de tooltip com **Faturamento Médio por Dia**, **Variação % Média Diária** e **Situação do Mês** e associe ao gráfico mensal. Ao passar o mouse na coluna de maio, aparecem o aviso e a variação.
 
 ### 9.7 Qualidade dos dados: o que falta para uma análise correta
 Isto não usa as medidas atuais, mas é a análise mais importante para discutir:
-- **R$ 220,7 mil (26,5%) do faturamento vêm de vendas canceladas** e R$ 225,6 mil estão em pagamentos pendentes. O dashboard soma tudo.
-- Levando `status_venda` para a fato (ou para uma dimensão) e filtrando "Finalizada", o faturamento passa de **832,3 mil para 611,6 mil**.
-- *Exercício:* comparar **Faturamento Total** com **Faturamento Finalizado** e mostrar o impacto no ticket médio e no Top 10.
+- As vendas canceladas (R$ 220,7 mil, 26,5% do total) ficam de fora do faturamento, porque as medidas básicas filtram `status_venda = "FINALIZADA"`. Os R$ 225,6 mil em pagamentos pendentes continuam entrando.
+- *Exercício:* criar `Faturamento Cancelado` (a mesma medida com `"CANCELADA"`) e comparar com o `Faturamento Total`, vendo o impacto no ticket médio e no ranking.
 
 
 ### 9.8 Como escolher o gráfico (pergunta → visual)
@@ -869,7 +890,7 @@ Comece sempre pela **pergunta de negócio**, depois escolha o gráfico.
 | Quais itens e seus números exatos? | Tabela | Top 10 produtos | Poucas colunas; destaque o ranking |
 | Os poucos itens concentram o resultado? | Colunas + linha de % acumulado (Pareto) | Curva ABC (9.3) | Explique a linha de acumulado |
 
-Como ler um visual: (1) identifique a pergunta que ele responde, (2) escreva a **conclusão em uma frase** (por exemplo, "Alimentos concentra 28,2% do faturamento"), (3) clique num filtro e veja como a resposta muda. Feche com a seção 10: 26,5% do faturamento vêm de vendas canceladas.
+Como ler um visual: (1) identifique a pergunta que ele responde, (2) escreva a **conclusão em uma frase** (por exemplo, "Alimentos concentra 30,6% do faturamento"), (3) clique num filtro e veja como a resposta muda. Feche com a seção 10 (pontos de atenção).
 
 ---
 
@@ -879,13 +900,13 @@ Estes itens foram observados ao revisar o projeto e valem uma reflexão, porque 
 
 | # | Ponto | Situação |
 |---|---|---|
-| 1 | **Vendas canceladas entram no faturamento.** 257 das 1.000 vendas estão `Cancelada` (R$ 220,7 mil, 26,5% do total). A `fato_vendas` não carrega `status_venda` | Em aberto. Precisa de ajuste no pipeline (Gold) |
+| 1 | **Vendas canceladas.** 257 das 1.000 vendas estão `Cancelada` (R$ 220,7 mil) | Tratado nas medidas básicas, que filtram `FINALIZADA` (seção 7.1) |
 | 2 | **Pagamentos pendentes.** 267 das 1.000 linhas de `pagamentos.csv` estão `Pendente` (R$ 225,6 mil) | Em aberto |
 | 3 | **Maio é um mês parcial** (vendas de 01 a 15/05). O total de maio parece uma queda de 44% | Tratado com as medidas de média diária e `Situação do Mês` |
 | 4 | **Ordem dos meses.** O gráfico ordena por valor (Jan, Fev, Abr, Mar, Mai) | **Em aberto no dashboard.** Veja a seção 8.1 |
 | 5 | **Meses em inglês** (`JANUARY`...) vindos do `strftime("%B")` | Tratado com a coluna `Mês (PT)` |
-| 6 | **Total da tabela Top 10** mostra o total da empresa (832.265,10 e 100%), não o das 10 linhas | Em aberto: desligar totais |
-| 7 | **Pizza sem nomes** das formas de pagamento | Em aberto |
+| 6 | **Total da tabela Top 10** mostra o total da empresa (498.170,29 e 100%), não o das 10 linhas | Em aberto: desligar totais |
+| 7 | **Pizza sem nomes** das formas de pagamento | Tratado: legenda e rótulos com valor e percentual |
 | 8 | **Sem segmentações** (ano, loja, categoria) | Em aberto |
 | 9 | **Linha suavizada e eixo truncado** no gráfico mensal exageram as oscilações | Em aberto |
 
